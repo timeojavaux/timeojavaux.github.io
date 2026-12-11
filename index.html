@@ -1065,112 +1065,293 @@
       <p class="detail__note">Captures d'écran : cliquez sur l'image de la carte du projet.</p>
     </template>
     <template id="detail-audit-softs">
-      <h2 id="drawer-title">Audit et optimisation d'une application web</h2>
-      <p class="detail__meta">Semestre 4 · 2026 · projet d'équipe</p>
+      <h2 id="drawer-title">Audit et optimisation de SOFTS</h2>
+      <p class="detail__meta">SAÉ 4.01 · BUT Informatique 2ᵉ année · équipe WeSharp (4 étudiants) · mai 2026</p>
       <p class="detail__lead">
-        Audit complet et optimisation d'une application institutionnelle (SOFTS) pour le département Informatique de
-        l'IUT : qualité logicielle, sécurité de l'infrastructure et éco-conception.
+        Reprendre une application existante, en faire un audit complet sur sept domaines, puis la corriger en priorité
+        là où c'était le plus urgent. SOFTS permet aux étudiants du département informatique de récupérer les logiciels
+        utilisés à l'IUT : installeurs, tutoriels, versions portables et clés de licence.
+      </p>
+
+      <div class="stats">
+        <div><strong>7</strong><span>domaines audités, du code à l'accessibilité</span></div>
+        <div><strong>59→0</strong><span>erreurs de compilation TypeScript</span></div>
+        <div><strong>0→11</strong><span>tests unitaires côté serveur</span></div>
+        <div><strong>-40 %</strong><span>de poids sur les fichiers texte (Gzip)</span></div>
+      </div>
+
+      <h3>Contexte</h3>
+      <p>
+        La mission se déroule en deux temps. D'abord un <strong>audit</strong> de l'application entière (front-end,
+        back-end et base de données) : qualité logicielle, sécurité, gestion des données, ergonomie, accessibilité,
+        performances et impact environnemental, environ 80 heures de travail au total. Ensuite une phase
+        d'<strong>optimisation</strong>, où l'équipe corrige les points retenus dans le plan d'action.
+      </p>
+      <p>
+        Le constat de l'audit : un site qui fonctionne pour ses utilisateurs, mais avec des bases fragiles. Des dossiers
+        sensibles accessibles sur le serveur, des formulaires vulnérables, 59 erreurs qui empêchaient la compilation
+        du TypeScript, une interface peu adaptée aux personnes malvoyantes et une page d'accueil qui chargeait des
+        éléments inutiles.
       </p>
 
       <h3>Mon rôle</h3>
-      <p class="placeholder">
-        À compléter : ce que j'ai développé personnellement, les fonctionnalités dont j'étais responsable…
-      </p>
+      <h4>Pendant l'audit</h4>
+      <ul>
+        <li><strong>Responsable de la qualité logicielle et de la rétroconception</strong> : analyse du code, des diagrammes UML et des tests, à partir de la grille qualité fournie.</li>
+        <li>Participation aux autres domaines : sécurité, accessibilité, ergonomie, performances, impact environnemental et données (19 h 30 d'audit en tout).</li>
+      </ul>
+      <h4>Pendant l'optimisation</h4>
+      <ul>
+        <li>Configuration de <code>tsconfig.json</code> et séparation des sources TypeScript du code compilé.</li>
+        <li>Correction des 59 erreurs de compilation TypeScript, en binôme.</li>
+        <li>Sécurisation des fichiers sur le serveur : règles <code>.htaccess</code> qui bloquent l'accès au fichier de configuration et le listing des dossiers.</li>
+        <li>Suppression d'un écran pop-up et d'un diaporama inutiles sur l'accueil : 4 requêtes réseau en moins.</li>
+        <li>Remplacement des empilements de <code>&lt;div&gt;</code> par des balises sémantiques, pour les lecteurs d'écran et la navigation au clavier.</li>
+        <li>Avec l'équipe : rédaction du cahier des charges, écriture des tests PHPUnit et mise à jour des diagrammes.</li>
+      </ul>
+
+      <h3>Ce que l'équipe a amélioré</h3>
+      <ul>
+        <li><strong>Qualité</strong> : code nettoyé et documenté (JSDoc et PHPDoc passés de 30 % à 100 %), principe de responsabilité unique appliqué aux classes principales, identifiants de base de données sortis du code.</li>
+        <li><strong>Sécurité</strong> : cookies de session en <code>HttpOnly</code> et <code>SameSite</code>, HTTPS forcé, protection contre les injections de script (XSS).</li>
+        <li><strong>Éco-conception</strong> : compression Gzip, images redimensionnées, requêtes SQL simplifiées.</li>
+        <li><strong>Accessibilité</strong> : hiérarchie des titres corrigée, contrastes conformes WCAG AA, en-tête de navigation unique.</li>
+      </ul>
 
       <h3>Difficultés et apprentissages</h3>
-      <p class="placeholder">
-        À compléter : un problème technique rencontré et comment je l'ai résolu, ce que j'en retiens…
+      <p>
+        Le plus dur a été de choisir quoi corriger : l'audit relevait bien plus de problèmes que le temps disponible ne
+        permettait d'en traiter. Il a fallu classer chaque point selon sa priorité, sa complexité et l'effort demandé,
+        puis assumer de laisser de côté certains chantiers, comme la refonte complète des diagrammes.
+      </p>
+      <p>
+        J'ai aussi appris à reprendre le code de quelqu'un d'autre : comprendre une architecture existante par la
+        rétroconception avant d'y toucher, et améliorer la sécurité et l'accessibilité sans casser ce qui fonctionnait.
       </p>
 
-      <h3>Résultat</h3>
-      <p class="placeholder">À compléter : note, livraison, retour du client ou des enseignants…</p>
+      <h3>Outils</h3>
+      <ul class="tags">
+        <li class="tag">PHP</li>
+        <li class="tag">TypeScript</li>
+        <li class="tag">MySQL</li>
+        <li class="tag">PHPUnit</li>
+        <li class="tag">Lighthouse</li>
+        <li class="tag">WAVE</li>
+        <li class="tag">GreenIT</li>
+        <li class="tag">Xdebug</li>
+        <li class="tag">Visual Paradigm</li>
+        <li class="tag">Git</li>
+      </ul>
 
-      <p class="detail__note">Captures d'écran : cliquez sur l'image de la carte du projet.</p>
+      <h3>Résultat</h3>
+      <p>
+        Deux rapports livrés au client : un audit de plus de 250 pages avec plan d'action, puis un rapport d'optimisation
+        qui compare chaque indicateur avant et après. L'application est plus sûre, plus propre et plus accessible, et les
+        pistes restantes sont listées pour les prochaines versions.
+      </p>
     </template>
     <template id="detail-de-but">
       <h2 id="drawer-title">DE-BUT</h2>
-      <p class="detail__meta">Semestre 3 · 2025 · projet d'équipe</p>
+      <p class="detail__meta">SAÉ 3.01 · BUT Informatique 2ᵉ année · équipe WeSharp (4 étudiants) · sept. → déc. 2025</p>
       <p class="detail__lead">
-        Application client/serveur pour les futurs étudiants en BUT Informatique : QCM, exercices et cours interactifs,
-        avec des comptes étudiants et enseignants.
+        DE-BUT (Dispositif d'Entraînement pour le BUT) aide les lycéens admis en BUT Informatique à préparer leur
+        rentrée dès l'été : cours rapides, QCM d'auto-évaluation et exercices, dans les matières jugées difficiles comme
+        les mathématiques ou l'algorithmique.
+      </p>
+
+      <div class="stats">
+        <div><strong>3</strong><span>sprints Scrum, après un sprint 0 d'analyse</span></div>
+        <div><strong>2</strong><span>profils : étudiant et directeur d'études</span></div>
+        <div><strong>13</strong><span>tables dans la base de données</span></div>
+        <div><strong>2</strong><span>langues d'interface : français et anglais</span></div>
+      </div>
+
+      <h3>Contexte</h3>
+      <p>
+        Le sujet part d'un constat : les étudiants arrivent en BUT avec des parcours très différents, et rien ne les aide
+        à se mettre à niveau avant la rentrée. Le « client » (un enseignant jouant le rôle de l'entreprise IUT-Corp)
+        demandait une application web pour les étudiants et pour les directeurs d'études, utilisable en anglais et
+        conforme aux normes d'accessibilité.
+      </p>
+      <p>
+        Le projet a commencé par un sprint 0 (analyse, choix techniques et prototype), suivi de trois sprints, chacun
+        terminé par une livraison au client : Alpha, Beta puis Release.
       </p>
 
       <h3>Mon rôle</h3>
-      <p class="placeholder">
-        À compléter : ce que j'ai développé personnellement, les fonctionnalités dont j'étais responsable…
-      </p>
+      <ul>
+        <li><strong>Membre de l'équipe de développement WeSharp</strong>, sur la conception, le développement et les tests de l'application.</li>
+        <!-- À préciser : tes fonctionnalités (pages, contrôleurs, tests…) et ton éventuel rôle de Product Owner ou Scrum Master. -->
+      </ul>
+
+      <h3>L'application</h3>
+      <h4>Pour les étudiants</h4>
+      <ul>
+        <li>Activation du compte grâce au lien reçu par e-mail, puis connexion à son espace.</li>
+        <li>Cours à consulter, avec recherche par cours, matière ou auteur.</li>
+        <li>QCM auto-corrigés, avec un écran de résultat à la fin.</li>
+        <li>Interface disponible en français et en anglais.</li>
+      </ul>
+      <h4>Pour les directeurs d'études</h4>
+      <ul>
+        <li>Création des comptes étudiants, avec envoi automatique d'un e-mail d'activation.</li>
+        <li>Ajout, modification, publication et suppression des cours et des QCM.</li>
+        <li>Gestion des utilisateurs et de leurs rôles depuis un tableau de bord.</li>
+      </ul>
+
+      <h3>Architecture</h3>
+      <ul>
+        <li><strong>PHP</strong> sans framework, organisé en <strong>MVC</strong> : contrôleurs, vues et modèles séparés.</li>
+        <li>Accès aux données par des <strong>DAO</strong> et des requêtes préparées, sur une base <strong>MySQL</strong> de 13 tables.</li>
+        <li>Patrons de conception : une fabrique de contrôleurs et une classe par action d'administration.</li>
+        <li>Envoi des e-mails avec <strong>PHPMailer</strong>, mots de passe hachés, fichier de configuration protégé.</li>
+        <li>Conception <strong>UML</strong> sous Visual Paradigm et tests unitaires avec <strong>PHPUnit</strong>.</li>
+      </ul>
 
       <h3>Difficultés et apprentissages</h3>
-      <p class="placeholder">
-        À compléter : un problème technique rencontré et comment je l'ai résolu, ce que j'en retiens…
+      <p>
+        C'était notre premier projet mené entièrement en Scrum avec un client : transformer un cahier des charges en
+        user stories, estimer ce qui tenait dans un sprint et présenter une version utilisable à chaque livraison.
       </p>
+      <p>
+        Sans framework, il a fallu construire nous-mêmes une architecture propre (MVC, DAO, fabrique) pour que quatre
+        personnes puissent travailler sur le même code sans se gêner. Gérer deux langues et l'accessibilité dès le
+        départ nous a aussi appris à y penser au début d'un projet plutôt qu'à la fin.
+      </p>
+
+      <h3>Outils</h3>
+      <ul class="tags">
+        <li class="tag">PHP</li>
+        <li class="tag">MySQL</li>
+        <li class="tag">HTML / CSS</li>
+        <li class="tag">JavaScript</li>
+        <li class="tag">PHPMailer</li>
+        <li class="tag">PHPUnit</li>
+        <li class="tag">Composer</li>
+        <li class="tag">UML (Visual Paradigm)</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Résultat</h3>
-      <p class="placeholder">À compléter : note, livraison, retour du client ou des enseignants…</p>
+      <p>
+        Application livrée en trois versions incrémentales (Alpha, Beta, Release), avec démonstration au client à
+        chaque étape.
+      </p>
 
       <h3>Liens</h3>
-      <p>
-        <a href="https://github.com/timeojavaux/SAE-Website-DEBUT" target="_blank" rel="noopener"
-          >Voir le code sur GitHub ↗</a
-        >
-      </p>
+      <p><a href="https://github.com/timeojavaux/SAE-Website-DEBUT" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a></p>
       <p class="detail__note">Captures d'écran : cliquez sur l'image de la carte du projet.</p>
     </template>
     <template id="detail-ratatouille">
-      <h2 id="drawer-title">Jeu 2D « Ratatouille »</h2>
-      <p class="detail__meta">Semestre 2 · 2025 · projet d'équipe</p>
+      <h2 id="drawer-title">Ratatouille</h2>
+      <p class="detail__meta">SAÉ S2.01 · BUT Informatique 1ʳᵉ année · équipe « Les Gusteau's » (3 étudiants) · 2025</p>
       <p class="detail__lead">
-        Jeu rétro 2D en C#, développé à partir d'un framework et d'un cahier des charges : conception UML, programmation
-        orientée objet, tests unitaires et internationalisation.
+        Un jeu 2D d'adresse en C# : on incarne Rémy, le petit rat cuisinier, qui déplace une marmite pour attraper les
+        bons ingrédients qui tombent du plafond. C'était notre premier vrai projet d'envergure en équipe.
       </p>
+
+      <div class="stats">
+        <div><strong>5</strong><span>écrans : menu, jeu, fin de partie, scores, options</span></div>
+        <div><strong>3</strong><span>recettes bonus à réaliser en cours de partie</span></div>
+        <div><strong>2</strong><span>langues : français et anglais</span></div>
+        <div><strong>18</strong><span>tests unitaires (déplacements, collisions, sauvegarde)</span></div>
+      </div>
+
+      <h3>Contexte</h3>
+      <p>
+        Le but de la SAÉ était de développer un jeu 2D à partir d'un framework fourni par l'IUT (IUTGame), en respectant
+        un cahier des charges centré sur les déplacements et les collisions. Pour nous, c'était le premier projet de
+        cette taille : plusieurs semaines de travail en équipe, une vraie conception avant de coder, et du code partagé
+        avec Git.
+      </p>
+
+      <h3>Le jeu</h3>
+      <ul>
+        <li>Le joueur déplace la marmite avec les flèches ou les touches Q et D.</li>
+        <li>Les bons ingrédients (patates, oignons, poireaux, persil, ciboulette…) rapportent des points.</li>
+        <li>Les mauvais objets (chaussettes, bombes, poissons pourris…) font perdre des points, voire la partie.</li>
+        <li>Des recettes apparaissent de temps en temps : réunir les bons ingrédients donne un gros bonus.</li>
+        <li>Le rythme accélère au fil de la partie.</li>
+        <li>Un tableau des meilleurs scores, sauvegardé dans un fichier pour le retrouver d'une partie à l'autre.</li>
+        <li>Musiques et bruitages, volume réglable et choix de la langue dans les options.</li>
+      </ul>
 
       <h3>Mon rôle</h3>
-      <p class="placeholder">
-        À compléter : ce que j'ai développé personnellement, les fonctionnalités dont j'étais responsable…
-      </p>
+      <ul>
+        <li><strong>Membre de l'équipe de développement</strong> (3 étudiants) : conception, développement du jeu et tests.</li>
+        <!-- À préciser : les parties que tu as codées toi-même (écrans, objets, recettes, scores…). -->
+      </ul>
+
+      <h3>Côté technique</h3>
+      <ul>
+        <li><strong>C#</strong> et <strong>WPF</strong> (.NET 8), interface des écrans en XAML.</li>
+        <li>Programmation orientée objet : chaque objet qui tombe a sa propre classe, et les recettes héritent d'une recette de base.</li>
+        <li>Un générateur d'objets qui fait apparaître les ingrédients au hasard.</li>
+        <li>Scores sauvegardés dans un fichier texte, lus pour afficher le classement.</li>
+        <li>Textes traduits grâce à des fichiers de ressources (<code>.resx</code>), en français et en anglais.</li>
+        <li>Conception <strong>UML</strong> avant le développement, et tests unitaires sur les déplacements, les collisions et la sauvegarde.</li>
+      </ul>
 
       <h3>Difficultés et apprentissages</h3>
-      <p class="placeholder">
-        À compléter : un problème technique rencontré et comment je l'ai résolu, ce que j'en retiens…
+      <p>
+        Il a fallu apprendre à utiliser un framework qu'on ne connaissait pas, puis bien séparer la logique du jeu de
+        l'affichage pour pouvoir la tester. C'est aussi sur ce projet qu'on a découvert le travail à plusieurs sur le
+        même code : se répartir les tâches, utiliser Git et régler nos premiers conflits.
       </p>
 
-      <h3>Résultat</h3>
-      <p class="placeholder">À compléter : note, livraison, retour du client ou des enseignants…</p>
+      <h3>Outils</h3>
+      <ul class="tags">
+        <li class="tag">C#</li>
+        <li class="tag">.NET 8</li>
+        <li class="tag">WPF</li>
+        <li class="tag">XAML</li>
+        <li class="tag">IUTGame</li>
+        <li class="tag">xUnit</li>
+        <li class="tag">UML</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Liens</h3>
-      <p>
-        <a href="https://github.com/timeojavaux/SAE-Game-Ratatouille" target="_blank" rel="noopener"
-          >Voir le code sur GitHub ↗</a
-        >
-      </p>
+      <p><a href="https://github.com/timeojavaux/SAE-Game-Ratatouille" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a></p>
       <p class="detail__note">Captures d'écran : cliquez sur l'image de la carte du projet.</p>
     </template>
     <template id="detail-portfolio">
       <h2 id="drawer-title">Ce portfolio</h2>
-      <p class="detail__meta">Depuis 2026 · projet personnel</p>
+      <p class="detail__meta">Projet personnel · depuis 2026 · timeojavaux.fr</p>
       <p class="detail__lead">
-        Site statique conçu et développé en autonomie pour présenter mon parcours autrement qu'un CV.
+        Le site que vous êtes en train de lire, qui regroupe mon parcours, mes projets et mes compétences sur une seule
+        page, plus agréable à parcourir qu'un CV.
       </p>
 
-      <h3>Mon rôle</h3>
-      <p class="placeholder">
-        À compléter : ce que j'ai développé personnellement, les fonctionnalités dont j'étais responsable…
+      <h3>Pourquoi ce site</h3>
+      <p>
+        Je voulais un endroit qui rassemble toutes mes expériences et mes connaissances, avec plus de détails que ce que
+        permet un CV d'une page. J'ai aussi acheté mon propre nom de domaine pour avoir une adresse simple et
+        professionnelle, facile à partager sur mon CV ou sur LinkedIn.
       </p>
 
-      <h3>Difficultés et apprentissages</h3>
-      <p class="placeholder">
-        À compléter : un problème technique rencontré et comment je l'ai résolu, ce que j'en retiens…
+      <h3>Ce que j'en attends</h3>
+      <p>
+        Ce site est fait pour évoluer avec moi : je l'enrichis à chaque nouveau projet ou nouvelle expérience. J'espère
+        aussi qu'il me donnera une chance de plus lors des candidatures et des entretiens, en montrant concrètement ce
+        que j'ai fait.
       </p>
 
-      <h3>Résultat</h3>
-      <p class="placeholder">À compléter : note, livraison, retour du client ou des enseignants…</p>
+      <h3>En quoi il est fait</h3>
+      <p>
+        En HTML, CSS et JavaScript, sans framework, hébergé sur GitHub Pages avec mon nom de domaine. Il est disponible
+        en français et en anglais, et pensé pour être lisible aussi sur téléphone.
+      </p>
+      <ul class="tags">
+        <li class="tag">HTML</li>
+        <li class="tag">CSS</li>
+        <li class="tag">JavaScript</li>
+        <li class="tag">GitHub Pages</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Liens</h3>
-      <p>
-        <a href="https://github.com/timeojavaux/timeojavaux.github.io" target="_blank" rel="noopener"
-          >Voir le code sur GitHub ↗</a
-        >
-      </p>
+      <p><a href="https://github.com/timeojavaux/timeojavaux.github.io" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a></p>
     </template>
   </body>
 </html>

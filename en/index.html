@@ -1051,94 +1051,290 @@
       <p class="detail__note">Screenshots: click the image on the project card.</p>
     </template>
     <template id="detail-audit-softs">
-      <h2 id="drawer-title">Web application audit and optimisation</h2>
-      <p class="detail__meta">Semester 4 · 2026 · team project</p>
+      <h2 id="drawer-title">SOFTS audit and optimisation</h2>
+      <p class="detail__meta">SAÉ 4.01 · BUT Informatique 2nd year · WeSharp team (4 students) · May 2026</p>
       <p class="detail__lead">
-        Full audit and optimisation of an institutional application (SOFTS) for the IUT's computer science department:
-        software quality, infrastructure security and eco-design.
+        Taking over an existing application, auditing it across seven areas, then fixing the most urgent issues first.
+        SOFTS lets the computer science department's students get the software used at the IUT: installers, tutorials,
+        portable versions and licence keys.
+      </p>
+
+      <div class="stats">
+        <div><strong>7</strong><span>areas audited, from code to accessibility</span></div>
+        <div><strong>59→0</strong><span>TypeScript compilation errors</span></div>
+        <div><strong>0→11</strong><span>server-side unit tests</span></div>
+        <div><strong>-40%</strong><span>size of text files (Gzip)</span></div>
+      </div>
+
+      <h3>Context</h3>
+      <p>
+        The assignment had two phases. First an <strong>audit</strong> of the whole application (front-end, back-end and
+        database): software quality, security, data management, usability, accessibility, performance and environmental
+        impact, around 80 hours of work in total. Then an <strong>optimisation</strong> phase, where the team fixed the
+        items selected in the action plan.
+      </p>
+      <p>
+        The audit's verdict: a site that works for its users, but on fragile foundations. Sensitive folders reachable on
+        the server, vulnerable forms, 59 errors preventing the TypeScript from compiling, an interface poorly suited to
+        visually impaired users and a home page loading useless elements.
       </p>
 
       <h3>My role</h3>
-      <p class="placeholder">To fill in: what I built myself, the features I was responsible for…</p>
+      <h4>During the audit</h4>
+      <ul>
+        <li><strong>In charge of software quality and reverse engineering</strong>: analysing the code, UML diagrams and tests, based on the provided quality checklist.</li>
+        <li>Contributed to the other areas: security, accessibility, usability, performance, environmental impact and data (19.5 hours of audit in total).</li>
+      </ul>
+      <h4>During the optimisation</h4>
+      <ul>
+        <li>Set up <code>tsconfig.json</code> and separated the TypeScript sources from the compiled code.</li>
+        <li>Fixed the 59 TypeScript compilation errors, working in a pair.</li>
+        <li>Secured files on the server: <code>.htaccess</code> rules blocking access to the configuration file and directory listing.</li>
+        <li>Removed a useless pop-up screen and slideshow from the home page: 4 fewer network requests.</li>
+        <li>Replaced stacks of <code>&lt;div&gt;</code> with semantic tags, for screen readers and keyboard navigation.</li>
+        <li>With the team: wrote the functional specification, the PHPUnit tests and updated the diagrams.</li>
+      </ul>
+
+      <h3>What the team improved</h3>
+      <ul>
+        <li><strong>Quality</strong>: cleaned and documented code (JSDoc and PHPDoc from 30% to 100%), single-responsibility principle applied to the main classes, database credentials moved out of the code.</li>
+        <li><strong>Security</strong>: session cookies set to <code>HttpOnly</code> and <code>SameSite</code>, HTTPS enforced, protection against script injection (XSS).</li>
+        <li><strong>Eco-design</strong>: Gzip compression, resized images, simplified SQL queries.</li>
+        <li><strong>Accessibility</strong>: fixed heading hierarchy, WCAG AA contrast, a single navigation header.</li>
+      </ul>
 
       <h3>Challenges and lessons</h3>
-      <p class="placeholder">To fill in: a technical problem I faced and how I solved it, what I learned…</p>
+      <p>
+        The hardest part was choosing what to fix: the audit found far more issues than we had time to handle. Each item
+        had to be ranked by priority, complexity and effort, and some work had to be left aside, such as a full redesign
+        of the diagrams.
+      </p>
+      <p>
+        I also learned to work on someone else's code: understanding an existing architecture through reverse
+        engineering before touching it, and improving security and accessibility without breaking what worked.
+      </p>
+
+      <h3>Tools</h3>
+      <ul class="tags">
+        <li class="tag">PHP</li>
+        <li class="tag">TypeScript</li>
+        <li class="tag">MySQL</li>
+        <li class="tag">PHPUnit</li>
+        <li class="tag">Lighthouse</li>
+        <li class="tag">WAVE</li>
+        <li class="tag">GreenIT</li>
+        <li class="tag">Xdebug</li>
+        <li class="tag">Visual Paradigm</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Outcome</h3>
-      <p class="placeholder">To fill in: grade, delivery, feedback from the client or teachers…</p>
-
-      <p class="detail__note">Screenshots: click the image on the project card.</p>
+      <p>
+        Two reports delivered to the client: a 250+ page audit with an action plan, then an optimisation report
+        comparing each indicator before and after. The application is safer, cleaner and more accessible, and the
+        remaining work is listed for future versions.
+      </p>
     </template>
     <template id="detail-de-but">
       <h2 id="drawer-title">DE-BUT</h2>
-      <p class="detail__meta">Semester 3 · 2025 · team project</p>
+      <p class="detail__meta">SAÉ 3.01 · BUT Informatique 2nd year · WeSharp team (4 students) · Sept. → Dec. 2025</p>
       <p class="detail__lead">
-        Client/server application for future computer science students: quizzes, exercises and interactive lessons, with
-        student and teacher accounts.
+        DE-BUT (a training platform for the BUT) helps high-school students admitted to the computer science degree
+        prepare over the summer: short lessons, self-assessment quizzes and exercises, in subjects often found hard such
+        as maths or algorithms.
+      </p>
+
+      <div class="stats">
+        <div><strong>3</strong><span>Scrum sprints, after an analysis sprint 0</span></div>
+        <div><strong>2</strong><span>profiles: student and head of studies</span></div>
+        <div><strong>13</strong><span>tables in the database</span></div>
+        <div><strong>2</strong><span>interface languages: French and English</span></div>
+      </div>
+
+      <h3>Context</h3>
+      <p>
+        The brief starts from a simple observation: students enter the degree with very different backgrounds, and
+        nothing helps them catch up before the start of the year. The “client” (a teacher playing the company IUT-Corp)
+        wanted a web application for students and heads of studies, available in English and compliant with
+        accessibility standards.
+      </p>
+      <p>
+        The project started with a sprint 0 (analysis, technical choices and prototype), followed by three sprints, each
+        ending with a delivery to the client: Alpha, Beta, then Release.
       </p>
 
       <h3>My role</h3>
-      <p class="placeholder">To fill in: what I built myself, the features I was responsible for…</p>
+      <ul>
+        <li><strong>Member of the WeSharp development team</strong>, working on the design, development and testing of the application.</li>
+        <!-- To specify: your features (pages, controllers, tests…) and any Product Owner or Scrum Master role. -->
+      </ul>
+
+      <h3>The application</h3>
+      <h4>For students</h4>
+      <ul>
+        <li>Account activation through the link received by email, then login to a personal space.</li>
+        <li>Lessons to read, with search by lesson, subject or author.</li>
+        <li>Self-marking quizzes, with a results screen at the end.</li>
+        <li>Interface available in French and English.</li>
+      </ul>
+      <h4>For heads of studies</h4>
+      <ul>
+        <li>Creating student accounts, with an automatic activation email.</li>
+        <li>Adding, editing, publishing and deleting lessons and quizzes.</li>
+        <li>Managing users and their roles from a dashboard.</li>
+      </ul>
+
+      <h3>Architecture</h3>
+      <ul>
+        <li>Framework-free <strong>PHP</strong>, organised as <strong>MVC</strong>: separate controllers, views and models.</li>
+        <li>Data access through <strong>DAOs</strong> and prepared statements, on a 13-table <strong>MySQL</strong> database.</li>
+        <li>Design patterns: a controller factory and one class per admin action.</li>
+        <li>Emails sent with <strong>PHPMailer</strong>, hashed passwords, protected configuration file.</li>
+        <li><strong>UML</strong> design in Visual Paradigm and unit tests with <strong>PHPUnit</strong>.</li>
+      </ul>
 
       <h3>Challenges and lessons</h3>
-      <p class="placeholder">To fill in: a technical problem I faced and how I solved it, what I learned…</p>
+      <p>
+        It was our first project run fully in Scrum with a client: turning a specification into user stories, estimating
+        what fitted in a sprint and showing a usable version at each delivery.
+      </p>
+      <p>
+        Without a framework, we had to build a clean architecture ourselves (MVC, DAO, factory) so that four people could
+        work on the same code without getting in each other's way. Handling two languages and accessibility from the
+        start also taught us to think about them at the beginning of a project rather than at the end.
+      </p>
+
+      <h3>Tools</h3>
+      <ul class="tags">
+        <li class="tag">PHP</li>
+        <li class="tag">MySQL</li>
+        <li class="tag">HTML / CSS</li>
+        <li class="tag">JavaScript</li>
+        <li class="tag">PHPMailer</li>
+        <li class="tag">PHPUnit</li>
+        <li class="tag">Composer</li>
+        <li class="tag">UML (Visual Paradigm)</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Outcome</h3>
-      <p class="placeholder">To fill in: grade, delivery, feedback from the client or teachers…</p>
+      <p>
+        Application delivered in three incremental versions (Alpha, Beta, Release), with a demo to the client at each
+        step.
+      </p>
 
       <h3>Links</h3>
-      <p>
-        <a href="https://github.com/timeojavaux/SAE-Website-DEBUT" target="_blank" rel="noopener"
-          >View the code on GitHub ↗</a
-        >
-      </p>
+      <p><a href="https://github.com/timeojavaux/SAE-Website-DEBUT" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
       <p class="detail__note">Screenshots: click the image on the project card.</p>
     </template>
     <template id="detail-ratatouille">
-      <h2 id="drawer-title">“Ratatouille” 2D game</h2>
-      <p class="detail__meta">Semester 2 · 2025 · team project</p>
+      <h2 id="drawer-title">Ratatouille</h2>
+      <p class="detail__meta">SAÉ S2.01 · BUT Informatique 1st year · “Les Gusteau's” team (3 students) · 2025</p>
       <p class="detail__lead">
-        Retro 2D game in C#, built from a framework and a detailed specification: UML design, object-oriented
-        programming, unit tests and internationalisation.
+        A 2D skill game in C#: you play Rémy, the little chef rat, moving a pot to catch the right ingredients falling
+        from the ceiling. It was our first real large-scale team project.
       </p>
+
+      <div class="stats">
+        <div><strong>5</strong><span>screens: menu, game, game over, scores, options</span></div>
+        <div><strong>3</strong><span>bonus recipes to complete during a game</span></div>
+        <div><strong>2</strong><span>languages: French and English</span></div>
+        <div><strong>18</strong><span>unit tests (movement, collisions, saving)</span></div>
+      </div>
+
+      <h3>Context</h3>
+      <p>
+        The goal of this project was to build a 2D game on top of a framework provided by the IUT (IUTGame), following a
+        specification focused on movement and collisions. It was our first project of this size: several weeks of
+        teamwork, real design before coding, and code shared with Git.
+      </p>
+
+      <h3>The game</h3>
+      <ul>
+        <li>The player moves the pot with the arrow keys or the Q and D keys.</li>
+        <li>Good ingredients (potatoes, onions, leeks, parsley, chives…) earn points.</li>
+        <li>Bad items (socks, bombs, rotten fish…) cost points, or even the game.</li>
+        <li>Recipes show up from time to time: collecting the right ingredients gives a big bonus.</li>
+        <li>The pace speeds up as the game goes on.</li>
+        <li>A high-score table, saved to a file so it is kept from one game to the next.</li>
+        <li>Music and sound effects, adjustable volume and language choice in the options.</li>
+      </ul>
 
       <h3>My role</h3>
-      <p class="placeholder">To fill in: what I built myself, the features I was responsible for…</p>
+      <ul>
+        <li><strong>Member of the development team</strong> (3 students): design, game development and testing.</li>
+        <!-- To specify: the parts you built yourself (screens, items, recipes, scores…). -->
+      </ul>
+
+      <h3>Technical side</h3>
+      <ul>
+        <li><strong>C#</strong> and <strong>WPF</strong> (.NET 8), screens built in XAML.</li>
+        <li>Object-oriented programming: each falling item has its own class, and recipes inherit from a base recipe.</li>
+        <li>An item generator that spawns ingredients at random.</li>
+        <li>Scores saved to a text file and read back to display the ranking.</li>
+        <li>Texts translated with resource files (<code>.resx</code>), in French and English.</li>
+        <li><strong>UML</strong> design before development, and unit tests on movement, collisions and saving.</li>
+      </ul>
 
       <h3>Challenges and lessons</h3>
-      <p class="placeholder">To fill in: a technical problem I faced and how I solved it, what I learned…</p>
+      <p>
+        We had to learn a framework we did not know, then keep the game logic separate from the display so that it could
+        be tested. This project was also our first experience of several people working on the same code: splitting
+        tasks, using Git and solving our first conflicts.
+      </p>
 
-      <h3>Outcome</h3>
-      <p class="placeholder">To fill in: grade, delivery, feedback from the client or teachers…</p>
+      <h3>Tools</h3>
+      <ul class="tags">
+        <li class="tag">C#</li>
+        <li class="tag">.NET 8</li>
+        <li class="tag">WPF</li>
+        <li class="tag">XAML</li>
+        <li class="tag">IUTGame</li>
+        <li class="tag">xUnit</li>
+        <li class="tag">UML</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Links</h3>
-      <p>
-        <a href="https://github.com/timeojavaux/SAE-Game-Ratatouille" target="_blank" rel="noopener"
-          >View the code on GitHub ↗</a
-        >
-      </p>
+      <p><a href="https://github.com/timeojavaux/SAE-Game-Ratatouille" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
       <p class="detail__note">Screenshots: click the image on the project card.</p>
     </template>
     <template id="detail-portfolio">
       <h2 id="drawer-title">This portfolio</h2>
-      <p class="detail__meta">Since 2026 · personal project</p>
-      <p class="detail__lead">Static website designed and built on my own to present my background beyond a resume.</p>
+      <p class="detail__meta">Personal project · since 2026 · timeojavaux.fr</p>
+      <p class="detail__lead">
+        The site you are reading right now, bringing together my background, projects and skills on a single page that
+        is nicer to browse than a resume.
+      </p>
 
-      <h3>My role</h3>
-      <p class="placeholder">To fill in: what I built myself, the features I was responsible for…</p>
+      <h3>Why this site</h3>
+      <p>
+        I wanted one place gathering all my experience and knowledge, with more detail than a one-page resume allows. I
+        also bought my own domain name to have a simple, professional address that is easy to share on my resume or on
+        LinkedIn.
+      </p>
 
-      <h3>Challenges and lessons</h3>
-      <p class="placeholder">To fill in: a technical problem I faced and how I solved it, what I learned…</p>
+      <h3>What I expect from it</h3>
+      <p>
+        This site is meant to grow with me: I add to it with every new project or experience. I also hope it will give
+        me an extra edge in applications and interviews, by showing concretely what I have done.
+      </p>
 
-      <h3>Outcome</h3>
-      <p class="placeholder">To fill in: grade, delivery, feedback from the client or teachers…</p>
+      <h3>What it is built with</h3>
+      <p>
+        HTML, CSS and JavaScript, with no framework, hosted on GitHub Pages under my own domain name. It is available in
+        French and English, and designed to be easy to read on a phone too.
+      </p>
+      <ul class="tags">
+        <li class="tag">HTML</li>
+        <li class="tag">CSS</li>
+        <li class="tag">JavaScript</li>
+        <li class="tag">GitHub Pages</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Links</h3>
-      <p>
-        <a href="https://github.com/timeojavaux/timeojavaux.github.io" target="_blank" rel="noopener"
-          >View the code on GitHub ↗</a
-        >
-      </p>
+      <p><a href="https://github.com/timeojavaux/timeojavaux.github.io" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
     </template>
   </body>
 </html>

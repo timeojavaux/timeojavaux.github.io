@@ -13,8 +13,8 @@
 
 const lang = document.documentElement.lang;
 const text = {
-  fr: { soon: "capture à venir", view: "Voir les captures de", screenshot: "Capture" },
-  en: { soon: "screenshot coming soon", view: "View screenshots of", screenshot: "Screenshot" },
+  fr: { view: "Voir les captures de", screenshot: "Capture" },
+  en: { view: "View screenshots of", screenshot: "Screenshot" },
 }[lang] ?? {};
 
 /* Écrans thermiques ------------------------------------------------------ */
@@ -95,9 +95,9 @@ async function setupMedia(media) {
   const title = media.closest(".project").querySelector("h3").textContent;
   const shots = await findShots(media.dataset.project);
 
+  // Pas de capture : la vignette reste un simple écran thermique, sans clic possible
   if (shots.length === 0) {
     media.disabled = true;
-    media.insertAdjacentHTML("beforeend", `<span class="project__media-label">${text.soon}</span>`);
     return;
   }
 
