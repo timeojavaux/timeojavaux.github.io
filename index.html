@@ -927,25 +927,140 @@
       </p>
     </template>
     <template id="detail-antre2verres">
-      <h2 id="drawer-title">Antre2Verres (client/serveur)</h2>
-      <p class="detail__meta">Depuis sept. 2026 · projet d'équipe · 3 sprints Scrum</p>
+      <h2 id="drawer-title">Antre2Verres</h2>
+      <p class="detail__meta">SAÉ 5.01 · BUT Informatique 3ᵉ année · équipe WeSharp (4 étudiants) · depuis sept. 2026</p>
       <p class="detail__lead">
-        Après avoir remporté l'appel d'offre, notre équipe développe une plateforme web client/serveur pour transformer
-        numériquement un bar-restaurant à Dijon.
+        Plateforme web de prise de commandes et de réservation pour une taverne médiévale-fantastique de Dijon, où
+        commandes et réservations se font encore à la main (sujet pédagogique, le bar n'est pas un vrai client). Un projet
+        mené avec les mêmes méthodes qu'en entreprise : appel d'offre, client, backlog et livraisons toutes les deux
+        semaines.
+      </p>
+
+      <div class="stats">
+        <div><strong>3</strong><span>sprints de 2 semaines, avec livraison au client</span></div>
+        <div><strong>4</strong><span>profils : client, serveur, cuisinier, gérant</span></div>
+        <div><strong>13</strong><span>tables dans la base de données</span></div>
+        <div><strong>680+</strong><span>tests automatisés (API et interface)</span></div>
+      </div>
+
+      <h3>Contexte</h3>
+      <p>
+        Le sujet est un appel d'offre du département informatique de l'IUT (sujet pédagogique : le bar n'est pas
+        commanditaire). Notre équipe a répondu avec un dossier présentant les technologies, l'architecture, le planning
+        et l'équipe, et a remporté le marché.
+      </p>
+      <p>
+        Le projet suit la méthode Scrum avec une rotation des rôles : chaque sprint a son Product Owner et son Scrum
+        Master. Le suivi se fait sur Redmine (backlog, wiki) et le code est versionné sous Git.
       </p>
 
       <h3>Mon rôle</h3>
-      <p class="placeholder">
-        À compléter : ce que j'ai développé personnellement, les fonctionnalités dont j'étais responsable…
-      </p>
+      <ul>
+        <li><strong>Product Owner du sprint 1</strong> : construction et priorisation du backlog, lien avec le client pour clarifier ses besoins.</li>
+        <li><strong>Scrum Master du sprint 3</strong> : organisation des cérémonies Scrum et suivi de l'avancement de l'équipe jusqu'à la dernière livraison.</li>
+        <li><strong>Développeur</strong> sur l'ensemble du projet, aux côtés des trois autres membres de l'équipe.</li>
+        <!-- À préciser : les fonctionnalités que tu as développées toi-même (pages, routes de l'API, tests…). -->
+      </ul>
+
+      <h3>L'application</h3>
+      <h4>Pour les clients</h4>
+      <ul>
+        <li>Carte interactive qui sépare boissons et restauration, n'affiche que les produits disponibles et met en avant ceux « du moment ».</li>
+        <li>Liste personnalisée : le client prépare la commande de toute sa tablée sur son téléphone, puis la montre au comptoir (le bar ne veut pas de commande directe, pour garder l'ambiance).</li>
+        <li>Demande de réservation en ligne, confirmée par e-mail une fois validée par l'équipe.</li>
+        <li>QR code sur chaque table, qui affiche le temps d'attente estimé en cuisine.</li>
+      </ul>
+      <h4>Pour le personnel</h4>
+      <ul>
+        <li><strong>Serveurs</strong> : prise de commande, suivi des tables et des consommations, facturation (en terrasse, totale ou partielle).</li>
+        <li><strong>Cuisine</strong> : écran KDS mis à jour en temps réel, commandes classées par priorité, temps d'attente ajustable.</li>
+        <li><strong>Gérant</strong> : gestion de la carte (ajout, disponibilité, mise en avant), des tables et de leurs QR codes, planning des réservations et statistiques.</li>
+      </ul>
+
+      <h3>Architecture</h3>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 680 210" role="img" aria-labelledby="a2v-archi">
+          <title id="a2v-archi">Architecture d'Antre2Verres</title>
+          <g class="diagram__box">
+            <rect x="8" y="70" width="128" height="64" rx="12" />
+            <rect x="190" y="70" width="140" height="64" rx="12" />
+            <rect x="384" y="70" width="140" height="64" rx="12" />
+            <rect x="578" y="70" width="94" height="64" rx="12" />
+          </g>
+          <g class="diagram__label">
+            <text x="72" y="98">Navigateur</text>
+            <text x="72" y="118" class="diagram__small">client · personnel</text>
+            <text x="260" y="98">Angular</text>
+            <text x="260" y="118" class="diagram__small">Nginx · HTTPS</text>
+            <text x="454" y="98">API ASP.NET</text>
+            <text x="454" y="118" class="diagram__small">REST · SignalR</text>
+            <text x="625" y="98">MariaDB</text>
+            <text x="625" y="118" class="diagram__small">EF Core</text>
+          </g>
+          <g class="diagram__arrow">
+            <path d="M136 102H184M330 102H378M524 102H572" />
+            <path d="M454 134V170H72V134" class="diagram__live" />
+          </g>
+          <text x="263" y="190" class="diagram__small diagram__accent">temps réel (SignalR) vers l'écran cuisine</text>
+          <text x="429" y="40" class="diagram__small">3 conteneurs Docker</text>
+          <rect x="182" y="52" width="494" height="96" rx="16" class="diagram__frame" />
+        </svg>
+        <figcaption>Architecture : interface Angular, API ASP.NET Core et base MariaDB, chacune dans son conteneur.</figcaption>
+      </figure>
+      <ul>
+        <li>Front-end <strong>Angular</strong> (application monopage en TypeScript), servi par <strong>Nginx</strong>.</li>
+        <li>API REST <strong>ASP.NET Core</strong> en C#, avec <strong>Entity Framework Core</strong> pour accéder à <strong>MariaDB</strong>.</li>
+        <li><strong>SignalR</strong> pour envoyer les commandes à la cuisine instantanément, avec reconnexion automatique.</li>
+        <li>Trois conteneurs <strong>Docker</strong> (base, API, interface) déployés ensemble sur Portainer.</li>
+        <li>Choix techniques documentés dans des <strong>ADR</strong> (Architecture Decision Records).</li>
+      </ul>
+
+      <h3>Sécurité et qualité</h3>
+      <ul>
+        <li>Connexion par jeton JWT stocké dans un cookie <code>HttpOnly</code>, inaccessible au JavaScript de la page.</li>
+        <li>Gestion des droits par rôle, documentée dans une matrice qui liste chaque page et chaque route de l'API.</li>
+        <li>Échanges chiffrés en HTTPS, en-têtes de sécurité sur Nginx, secrets hors du dépôt.</li>
+        <li>Tests unitaires avec <code>xUnit</code> et <code>Moq</code> côté serveur, <code>Vitest</code> côté Angular.</li>
+        <li>Test de montée en charge avec <strong>k6</strong> : une soirée de rush réaliste, puis des paliers jusqu'à 1 500 visiteurs simultanés pour trouver ce qui sature en premier.</li>
+      </ul>
 
       <h3>Difficultés et apprentissages</h3>
-      <p class="placeholder">
-        À compléter : un problème technique rencontré et comment je l'ai résolu, ce que j'en retiens…
+      <p>
+        Le temps réel a demandé du soin : une commande ne doit jamais se perdre entre la salle et la cuisine, même si
+        l'écran KDS perd sa connexion. Avec quatre profils, il a aussi fallu vérifier chaque page et chaque route de
+        l'API pour qu'un rôle n'accède jamais aux données d'un autre.
+      </p>
+      <p>
+        Côté méthode, j'ai vécu Scrum « pour de vrai » : négocier les priorités avec un client, découper le travail en
+        user stories livrables en deux semaines, et changer de casquette d'un sprint à l'autre entre Product Owner et
+        Scrum Master.
       </p>
 
+      <h3>Outils</h3>
+      <ul class="tags">
+        <li class="tag">Angular</li>
+        <li class="tag">TypeScript</li>
+        <li class="tag">ASP.NET Core</li>
+        <li class="tag">C#</li>
+        <li class="tag">SignalR</li>
+        <li class="tag">Entity Framework Core</li>
+        <li class="tag">MariaDB</li>
+        <li class="tag">Swagger</li>
+        <li class="tag">xUnit</li>
+        <li class="tag">Vitest</li>
+        <li class="tag">k6</li>
+        <li class="tag">Docker</li>
+        <li class="tag">Nginx</li>
+        <li class="tag">Redmine</li>
+        <li class="tag">Git</li>
+      </ul>
+
       <h3>Résultat</h3>
-      <p>Appel d'offre remporté. Projet en cours.</p>
+      <p>
+        Appel d'offre remporté, puis application livrée par incréments à la fin de chaque sprint, avec démonstration
+        au client et planification du sprint suivant.
+      </p>
 
       <p class="detail__note">Captures d'écran : cliquez sur l'image de la carte du projet.</p>
     </template>

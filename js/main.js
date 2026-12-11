@@ -63,7 +63,7 @@ viewer?.addEventListener("keydown", (event) => {
 // <data-project>-1.png, <data-project>-2.png… (png, jpg, jpeg, webp ou gif).
 const SHOTS_DIR = new URL("../img/projects/", document.currentScript.src);
 const EXTENSIONS = ["png", "jpg", "jpeg", "webp", "gif"];
-const MAX_SHOTS = 10;
+const MAX_SHOTS = 20;
 
 function loads(src) {
   return new Promise((resolve) => {

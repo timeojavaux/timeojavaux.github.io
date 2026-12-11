@@ -859,6 +859,59 @@ button.project__media:enabled {
   font-size: 0.78rem;
 }
 
+/* Schéma d'architecture (SVG dans les fiches) */
+.detail .diagram {
+  padding: 16px 14px 0;
+  background: var(--paper);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.diagram text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+.diagram .diagram__small {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.diagram .diagram__accent {
+  fill: var(--accent-text);
+}
+
+.diagram__box rect {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.diagram__frame {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.diagram__arrow path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.diagram__arrow .diagram__live {
+  stroke: var(--accent);
+  stroke-dasharray: 4 4;
+}
+
 .detail__note {
   margin-top: 24px !important;
   font-family: var(--font-mono);

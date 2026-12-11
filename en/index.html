@@ -914,21 +914,139 @@
       <p class="detail__note">Health data being confidential, no report or query screenshot is shown here.</p>
     </template>
     <template id="detail-antre2verres">
-      <h2 id="drawer-title">Antre2Verres (client/server)</h2>
-      <p class="detail__meta">Since Sept. 2026 · team project · 3 Scrum sprints</p>
+      <h2 id="drawer-title">Antre2Verres</h2>
+      <p class="detail__meta">SAÉ 5.01 · BUT Informatique 3rd year · WeSharp team (4 students) · since Sept. 2026</p>
       <p class="detail__lead">
-        After winning the call for tenders, our team is building a client/server web platform to digitally transform a
-        bar-restaurant in Dijon.
+        Ordering and booking web platform for a medieval-fantasy tavern in Dijon, where orders and bookings are still
+        handled by hand (an educational brief: the bar is not a real client). A project run with the same methods as in
+        a company: call for tenders, client, backlog and a delivery every two weeks.
+      </p>
+
+      <div class="stats">
+        <div><strong>3</strong><span>two-week sprints, each delivered to the client</span></div>
+        <div><strong>4</strong><span>profiles: customer, waiter, cook, manager</span></div>
+        <div><strong>13</strong><span>tables in the database</span></div>
+        <div><strong>680+</strong><span>automated tests (API and interface)</span></div>
+      </div>
+
+      <h3>Context</h3>
+      <p>
+        The project is a call for tenders from the IUT's computer science department (an educational brief: the bar is
+        not the actual client). Our team answered with a proposal covering technologies, architecture, schedule and
+        team, and won the contract.
+      </p>
+      <p>
+        The project follows Scrum with rotating roles: each sprint has its own Product Owner and Scrum Master. Tracking
+        is done on Redmine (backlog, wiki) and the code is versioned with Git.
       </p>
 
       <h3>My role</h3>
-      <p class="placeholder">To fill in: what I built myself, the features I was responsible for…</p>
+      <ul>
+        <li><strong>Product Owner for sprint 1</strong>: building and prioritising the backlog, working with the client to clarify their needs.</li>
+        <li><strong>Scrum Master for sprint 3</strong>: running the Scrum ceremonies and tracking the team's progress up to the final delivery.</li>
+        <li><strong>Developer</strong> throughout the project, alongside the three other team members.</li>
+        <!-- To specify: the features you built yourself (pages, API routes, tests…). -->
+      </ul>
+
+      <h3>The application</h3>
+      <h4>For customers</h4>
+      <ul>
+        <li>Interactive menu separating drinks and food, showing only available products and highlighting “specials”.</li>
+        <li>Personal list: customers prepare their whole table's order on their phone, then show it at the bar (the owner does not want direct ordering, to keep the social atmosphere).</li>
+        <li>Online booking requests, confirmed by email once approved by the staff.</li>
+        <li>A QR code on each table showing the estimated kitchen waiting time.</li>
+      </ul>
+      <h4>For the staff</h4>
+      <ul>
+        <li><strong>Waiters</strong>: taking orders, tracking tables and consumption, billing (terrace, full or partial).</li>
+        <li><strong>Kitchen</strong>: real-time KDS screen, orders sorted by priority, adjustable waiting time.</li>
+        <li><strong>Manager</strong>: menu management (adding products, availability, highlights), tables and their QR codes, booking schedule and statistics.</li>
+      </ul>
+
+      <h3>Architecture</h3>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 680 210" role="img" aria-labelledby="a2v-archi">
+          <title id="a2v-archi">Antre2Verres architecture</title>
+          <g class="diagram__box">
+            <rect x="8" y="70" width="128" height="64" rx="12" />
+            <rect x="190" y="70" width="140" height="64" rx="12" />
+            <rect x="384" y="70" width="140" height="64" rx="12" />
+            <rect x="578" y="70" width="94" height="64" rx="12" />
+          </g>
+          <g class="diagram__label">
+            <text x="72" y="98">Browser</text>
+            <text x="72" y="118" class="diagram__small">customers · staff</text>
+            <text x="260" y="98">Angular</text>
+            <text x="260" y="118" class="diagram__small">Nginx · HTTPS</text>
+            <text x="454" y="98">API ASP.NET</text>
+            <text x="454" y="118" class="diagram__small">REST · SignalR</text>
+            <text x="625" y="98">MariaDB</text>
+            <text x="625" y="118" class="diagram__small">EF Core</text>
+          </g>
+          <g class="diagram__arrow">
+            <path d="M136 102H184M330 102H378M524 102H572" />
+            <path d="M454 134V170H72V134" class="diagram__live" />
+          </g>
+          <text x="263" y="190" class="diagram__small diagram__accent">real time (SignalR) to the kitchen screen</text>
+          <text x="429" y="40" class="diagram__small">3 Docker containers</text>
+          <rect x="182" y="52" width="494" height="96" rx="16" class="diagram__frame" />
+        </svg>
+        <figcaption>Architecture: Angular interface, ASP.NET Core API and MariaDB database, each in its own container.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Angular</strong> front-end (single-page application in TypeScript), served by <strong>Nginx</strong>.</li>
+        <li><strong>ASP.NET Core</strong> REST API in C#, with <strong>Entity Framework Core</strong> to access <strong>MariaDB</strong>.</li>
+        <li><strong>SignalR</strong> to push orders to the kitchen instantly, with automatic reconnection.</li>
+        <li>Three <strong>Docker</strong> containers (database, API, interface) deployed together on Portainer.</li>
+        <li>Technical choices documented in <strong>ADRs</strong> (Architecture Decision Records).</li>
+      </ul>
+
+      <h3>Security and quality</h3>
+      <ul>
+        <li>Login with a JWT stored in an <code>HttpOnly</code> cookie, out of reach of the page's JavaScript.</li>
+        <li>Role-based access control, documented in a matrix listing every page and every API route.</li>
+        <li>Encrypted HTTPS traffic, security headers on Nginx, secrets kept out of the repository.</li>
+        <li>Unit tests with <code>xUnit</code> and <code>Moq</code> on the server, <code>Vitest</code> on the Angular side.</li>
+        <li>Load testing with <strong>k6</strong>: a realistic rush evening, then steps up to 1,500 simultaneous visitors to find what saturates first.</li>
+      </ul>
 
       <h3>Challenges and lessons</h3>
-      <p class="placeholder">To fill in: a technical problem I faced and how I solved it, what I learned…</p>
+      <p>
+        Real time needed care: an order must never get lost between the floor and the kitchen, even if the KDS screen
+        loses its connection. With four profiles, every page and API route also had to be checked so that no role could
+        reach another one's data.
+      </p>
+      <p>
+        On the method side, I experienced Scrum for real: negotiating priorities with a client, splitting work into user
+        stories deliverable in two weeks, and switching hats between Product Owner and Scrum Master from one sprint to
+        the next.
+      </p>
+
+      <h3>Tools</h3>
+      <ul class="tags">
+        <li class="tag">Angular</li>
+        <li class="tag">TypeScript</li>
+        <li class="tag">ASP.NET Core</li>
+        <li class="tag">C#</li>
+        <li class="tag">SignalR</li>
+        <li class="tag">Entity Framework Core</li>
+        <li class="tag">MariaDB</li>
+        <li class="tag">Swagger</li>
+        <li class="tag">xUnit</li>
+        <li class="tag">Vitest</li>
+        <li class="tag">k6</li>
+        <li class="tag">Docker</li>
+        <li class="tag">Nginx</li>
+        <li class="tag">Redmine</li>
+        <li class="tag">Git</li>
+      </ul>
 
       <h3>Outcome</h3>
-      <p>Call for tenders won. Project in progress.</p>
+      <p>
+        Call for tenders won, then the application was delivered incrementally at the end of each sprint, with a demo
+        to the client and planning of the next sprint.
+      </p>
 
       <p class="detail__note">Screenshots: click the image on the project card.</p>
     </template>
