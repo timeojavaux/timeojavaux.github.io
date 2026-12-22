@@ -112,72 +112,49 @@ viewer?.addEventListener("keydown", (event) => {
 });
 viewer?.addEventListener("close", () => viewerVideo.pause());
 
-// Les captures sont trouvées automatiquement dans img/projects/ :
-// <data-project>-1.png, <data-project>-2.jpg…
+// Captures de chaque projet, dans l'ordre d'affichage (fichiers dans img/projects/).
+// Pour en ajouter une : déposer le fichier dans le dossier, puis l'ajouter ici.
+const SHOTS = {
+  antre2verres: numbered("antre2verres", 11, "png"),
+  "de-but": numbered("de-but", 9, "jpg"),
+  ratatouille: [...numbered("ratatouille", 5, "png"), "ratatouille-6.mp4"],
+};
+
+// numbered("de-but", 3, "jpg") → ["de-but-1.jpg", "de-but-2.jpg", "de-but-3.jpg"]
+function numbered(name, count, ext) {
+  return Array.from({ length: count }, (_, i) => `${name}-${i + 1}.${ext}`);
+}
+
 const SHOTS_DIR = new URL("../img/projects/", document.currentScript.src);
-const IMAGE_TYPES = ["png", "jpg", "jpeg", "webp", "gif"];
-const VIDEO_TYPES = ["mp4", "webm"];
-const MAX_SHOTS = 20;
 
-function imageExists(src) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve(true);
-    img.onerror = () => resolve(false);
-    img.src = src;
-  });
+function shotsOf(name) {
+  return (SHOTS[name] ?? []).map((file) => ({
+    type: /\.(mp4|webm)$/.test(file) ? "video" : "image",
+    src: new URL(file, SHOTS_DIR).href,
+  }));
 }
 
-// Pour une vidéo, seules les métadonnées sont lues : le fichier n'est pas téléchargé en entier
-function videoExists(src) {
-  return new Promise((resolve) => {
-    const video = document.createElement("video");
-    video.preload = "metadata";
-    video.onloadedmetadata = () => resolve(true);
-    video.onerror = () => resolve(false);
-    video.src = src;
-  });
-}
-
-async function findShot(name, number) {
-  for (const ext of IMAGE_TYPES) {
-    const src = new URL(`${name}-${number}.${ext}`, SHOTS_DIR).href;
-    if (await imageExists(src)) return { type: "image", src };
-  }
-  for (const ext of VIDEO_TYPES) {
-    const src = new URL(`${name}-${number}.${ext}`, SHOTS_DIR).href;
-    if (await videoExists(src)) return { type: "video", src };
-  }
-  return null;
-}
-
-async function findShots(name) {
-  const shots = [];
-  for (let number = 1; number <= MAX_SHOTS; number++) {
-    const shot = await findShot(name, number);
-    if (!shot) break;
-    shots.push(shot);
-  }
-  return shots;
-}
-
-async function setupMedia(media) {
+function setupMedia(media) {
   const title = media.closest(".project").querySelector("h3").textContent;
-  const shots = await findShots(media.dataset.project);
+  const shots = shotsOf(media.dataset.project);
 
   // Pas de capture : la vignette reste un simple écran thermique, sans clic possible
   if (shots.length === 0) {
     media.disabled = true;
+    media.setAttribute("aria-hidden", "true");
     return;
   }
 
+  // L'aperçu (première capture) n'est téléchargé que lorsque la carte approche de l'écran
   const first = shots[0];
   const preview = document.createElement(first.type === "video" ? "video" : "img");
   if (first.type === "video") {
     preview.muted = true;
-    preview.preload = "metadata";
+    preview.preload = "none";
   } else {
     preview.alt = "";
+    preview.loading = "lazy";
+    preview.decoding = "async";
   }
   preview.src = first.src;
   media.append(preview);

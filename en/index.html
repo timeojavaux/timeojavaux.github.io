@@ -21,12 +21,11 @@
     <meta property="og:url" content="https://timeojavaux.fr/en/" />
     <meta property="og:locale" content="en_GB" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap"
-    />
+    <!-- Polices hébergées sur le site ; les trois visibles dès l'ouverture sont préchargées -->
+    <link rel="preload" href="../fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles/fonts.css" />
     <link rel="stylesheet" href="../styles/base.css" />
     <link rel="stylesheet" href="../styles/layout.css" />
     <link rel="stylesheet" href="../styles/components.css" />
@@ -275,7 +274,7 @@
             </article>
 
             <article class="project">
-              <button class="project__media screen" type="button" data-project="audit-softs" data-seed="2"></button>
+              <div class="project__media screen" data-seed="2" aria-hidden="true"></div>
               <div class="project__body">
                 <span class="project__date">Semester 4 · 2026</span>
                 <h3>Web application audit and optimisation</h3>
