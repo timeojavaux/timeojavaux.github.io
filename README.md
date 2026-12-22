@@ -2,7 +2,7 @@
 
 My personal portfolio website, showcasing my technical skills, academic background and professional experience in software development.
 
-**Deployed website:** [timeojavaux.github.io](https://timeojavaux.github.io) · [English version](https://timeojavaux.github.io/en/)
+**Deployed website:** [timeojavaux.fr](https://timeojavaux.fr) · [English version](https://timeojavaux.fr/en/)
 
 **Built with:** HTML, CSS and vanilla JavaScript. No framework, no build step.
 
