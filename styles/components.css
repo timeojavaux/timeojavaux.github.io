@@ -40,26 +40,43 @@
   transform: scale(1.08);
 }
 
-/* Repères façon caméra, dans les coins */
-.screen__hud {
+/* Bandeau qui défile en bas de l'écran d'accueil, sous le nom.
+   Le texte est écrit deux fois pour que la boucle soit continue. */
+.ticker {
   position: absolute;
-  inset: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 22px;
+  overflow: hidden;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--screen-text), transparent 75%);
   font-family: var(--font-ui);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   color: var(--screen-text);
-  pointer-events: none;
+  white-space: nowrap;
 }
 
-.screen__hud div {
+.ticker__track {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  white-space: nowrap;
+  width: max-content;
+  animation: ticker 45s linear infinite;
+}
+
+.ticker p {
+  display: flex;
+}
+
+.ticker span::after {
+  content: "/";
+  margin: 0 1em;
+  opacity: 0.5;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -156,50 +173,97 @@
   font-size: 0.95rem;
 }
 
-/* Voyant « disponible » */
-.status-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--live);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--live), transparent 75%);
-  animation: blink 1.4s steps(1) infinite;
-}
-
 /* --------------------------------------------------------------------------
-   Ce que je recherche
+   Stage à venir (carte en tête de la section Expérience)
    -------------------------------------------------------------------------- */
 
-.wanted {
+.next-step {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.wanted > div {
-  padding: 16px 18px;
-  border: 1.5px solid var(--rule);
+  margin-bottom: 36px;
+  grid-template-columns: 300px 1fr;
+  overflow: hidden;
+  border: 2px solid var(--accent);
   border-radius: var(--radius);
   background: var(--paper);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent), transparent 86%);
 }
 
-.wanted .wanted__wide {
-  grid-column: span 2;
+/* Colonne de gauche : un petit écran sombre */
+.next-step__head {
+  padding: 24px 26px;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 4px),
+    var(--screen);
+  color: var(--screen-text);
 }
 
-.wanted dt {
-  margin-bottom: 4px;
+.next-step__badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.next-step__company {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4.2rem);
+  line-height: 0.9;
+  background: repeating-linear-gradient(90deg, var(--screen-text) 0 3px, rgb(233 255 249 / 0.55) 3px 5px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.next-step__role {
+  margin-top: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.next-step__meta {
+  margin-top: 10px;
   font-family: var(--font-ui);
   font-size: 1.2rem;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--screen-text), transparent 25%);
+}
+
+.next-step__body {
+  padding: 24px 28px;
+}
+
+.next-step__body h3 {
+  margin: 18px 0 8px;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 1.5rem;
   line-height: 1;
   color: var(--accent-text);
 }
 
-.wanted dd {
-  font-size: 1.05rem;
+.next-step__body ul:not(.tags) {
+  margin-bottom: 16px;
+}
+
+.next-step__body ul:not(.tags) li {
+  position: relative;
+  margin-bottom: 6px;
+  padding-left: 18px;
+}
+
+.next-step__body ul:not(.tags) li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
   line-height: 1.35;
+  color: var(--accent-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -577,6 +641,122 @@ button.project__media:enabled {
 }
 
 /* --------------------------------------------------------------------------
+   Contact : menu du bouton « Mail »
+   -------------------------------------------------------------------------- */
+
+.mail {
+  position: relative;
+}
+
+/* S'ouvre au-dessus du bouton, pour ne pas être coupé par le bas de l'écran */
+.mail__menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 4;
+  display: grid;
+  min-width: 270px;
+  padding: 6px;
+  border: var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.3);
+}
+
+.mail__address {
+  padding: 6px 10px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.mail__option {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 1.35rem;
+  line-height: 1;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mail__option:hover,
+.mail__option:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Proposition de l'autre langue (ajoutée par js/main.js)
+   -------------------------------------------------------------------------- */
+
+.lang-offer {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100% - 100px); /* laisse la place au bouton « retour en haut » */
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+  animation: lang-offer-in 0.3s ease-out;
+}
+
+.lang-offer a {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.lang-offer button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.lang-offer button:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+@keyframes lang-offer-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 720px) {
+  .lang-offer {
+    left: 12px;
+    bottom: 12px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 1.15rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Bouton « retour en haut »
    -------------------------------------------------------------------------- */
 
@@ -592,9 +772,7 @@ button.project__media:enabled {
   border-radius: 14px;
   background: var(--accent);
   color: #fff;
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent), transparent 82%),
-    0 6px 18px rgb(0 0 0 / 0.18);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
   transition:
     opacity 0.2s,
     visibility 0.2s,
@@ -663,6 +841,7 @@ button.project__media:enabled {
 }
 
 .viewer__close,
+.drawer__copy,
 .drawer__close {
   padding: 0 10px;
   border: 1.5px solid currentColor;
@@ -679,7 +858,8 @@ button.project__media:enabled {
   justify-content: center;
 }
 
-.viewer__image {
+.viewer__image,
+.viewer__video {
   max-width: 100%;
   max-height: 75vh;
   object-fit: contain;
@@ -761,6 +941,11 @@ button.project__media:enabled {
   color: var(--screen-text);
   font-family: var(--font-ui);
   font-size: 1.3rem;
+}
+
+.drawer__actions {
+  display: flex;
+  gap: 8px;
 }
 
 .drawer__content {
@@ -944,7 +1129,6 @@ button.project__media:enabled {
 @media (max-width: 960px) {
   .projects,
   .cards,
-  .wanted,
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -957,12 +1141,8 @@ button.project__media:enabled {
 @media (max-width: 720px) {
   .projects,
   .cards,
-  .wanted {
+  .next-step {
     grid-template-columns: 1fr;
-  }
-
-  .wanted .wanted__wide {
-    grid-column: auto;
   }
 
   .timeline > li,

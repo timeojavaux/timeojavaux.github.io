@@ -92,21 +92,13 @@
   position: absolute;
   z-index: 2;
   left: 30px;
-  bottom: 52px;
+  bottom: 78px;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(4rem, 13vw, 10rem);
   line-height: 0.86;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-}
-
-.hero__status {
-  margin-top: 16px;
-  font-family: var(--font-ui);
-  font-size: 1.6rem;
-  line-height: 1.2;
-  color: var(--accent-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -173,12 +165,6 @@
   margin-bottom: 26px;
 }
 
-.section__index {
-  font-family: var(--font-ui);
-  font-size: 1.4rem;
-  color: var(--accent-text);
-}
-
 .section__title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -200,10 +186,6 @@
 
 .contact__panel {
   padding: 40px clamp(20px, 4vw, 44px) 44px;
-  color: var(--screen-text);
-}
-
-.contact .section__index {
   color: var(--screen-text);
 }
 
@@ -278,20 +260,7 @@
 
   .hero__title {
     left: 18px;
-    bottom: 22px;
-  }
-
-  /* Sur petit écran, seuls les repères du haut restent affichés */
-  .hero .screen__hud {
-    font-size: 1rem;
-  }
-
-  .hero .screen__hud div:last-child {
-    display: none;
-  }
-
-  .hero__status {
-    font-size: 1.3rem;
+    bottom: 62px;
   }
 
   .intro .container {

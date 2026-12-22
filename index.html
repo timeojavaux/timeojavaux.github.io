@@ -6,16 +6,20 @@
     <title>Timéo Javaux · Portfolio</title>
     <meta
       name="description"
-      content="Portfolio de Timéo Javaux, étudiant en 3e année de BUT Informatique à Dijon, à la recherche d'un stage de 13 à 16 semaines à partir de mars 2027."
+      content="Portfolio de Timéo Javaux, étudiant en 3e année de BUT Informatique à Dijon : développement, data et électronique."
     />
 
     <link rel="icon" href="img/logo.png" type="image/png" />
-    <link rel="alternate" hreflang="fr" href="https://timeojavaux.github.io/" />
-    <link rel="alternate" hreflang="en" href="https://timeojavaux.github.io/en/" />
+    <link rel="canonical" href="https://timeojavaux.fr/" />
+    <link rel="alternate" hreflang="fr" href="https://timeojavaux.fr/" />
+    <link rel="alternate" hreflang="en" href="https://timeojavaux.fr/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://timeojavaux.fr/" />
 
     <meta property="og:title" content="Timéo Javaux · Portfolio" />
-    <meta property="og:description" content="Étudiant en BUT Informatique, à la recherche d'un stage en 2027." />
+    <meta property="og:description" content="Étudiant en BUT Informatique à Dijon : développement, data et électronique." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://timeojavaux.fr/" />
+    <meta property="og:locale" content="fr_FR" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +31,32 @@
     <link rel="stylesheet" href="styles/layout.css" />
     <link rel="stylesheet" href="styles/components.css" />
 
+    <!-- Fiche d'identité lue par les moteurs de recherche -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Timéo Javaux",
+        "url": "https://timeojavaux.fr/",
+        "jobTitle": "Étudiant en BUT Informatique",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "IUT Dijon-Auxerre"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dijon",
+          "addressCountry": "FR"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/timeojavaux",
+          "https://github.com/timeojavaux"
+        ]
+      }
+    </script>
+
+    <!-- Statistiques de visites (GoatCounter : sans cookies ni données personnelles) -->
+    <script data-goatcounter="https://timeojavaux.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script src="js/thermal.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
@@ -63,15 +93,14 @@
         <div class="container">
           <div class="screen hero__screen">
             <canvas class="screen__heat" aria-hidden="true"></canvas>
-            <div class="screen__hud" aria-hidden="true">
-              <div><span>● REC · CAM-01</span><span>DIJON 47.32°N</span></div>
-              <div><span>BUT INFO · 3ᵉ ANNÉE</span><span>STAGE 15.03 → 02.07.2027</span></div>
+            <div class="ticker" aria-hidden="true">
+              <div class="ticker__track">
+                <p><span>BUT Informatique · 3ᵉ année</span><span>IUT Dijon-Auxerre</span><span>Développement d'applications</span><span>Stage chez FILAB · 15.03 → 30.06.2027</span><span>C# · Angular · PHP · SQL</span><span>Dijon, Bourgogne</span></p>
+                <p><span>BUT Informatique · 3ᵉ année</span><span>IUT Dijon-Auxerre</span><span>Développement d'applications</span><span>Stage chez FILAB · 15.03 → 30.06.2027</span><span>C# · Angular · PHP · SQL</span><span>Dijon, Bourgogne</span></p>
+              </div>
             </div>
             <h1 class="hero__title" id="hero-title">Timéo<br />Javaux</h1>
           </div>
-          <p class="hero__status">
-            <span class="status-dot" aria-hidden="true"></span>À la recherche d'un stage de 13 à 16 semaines, du 15.03 au 02.07.2027<span class="cursor" aria-hidden="true"></span>
-          </p>
         </div>
       </section>
 
@@ -104,8 +133,8 @@
               <dd>IUT Dijon-Auxerre</dd>
             </div>
             <div>
-              <dt>stage</dt>
-              <dd>13 à 16 semaines, du 15 mars au 2 juillet 2027</dd>
+              <dt>prochain stage</dt>
+              <dd>FILAB · 15 mars → 30 juin 2027</dd>
             </div>
             <div>
               <dt>langues</dt>
@@ -115,46 +144,38 @@
         </div>
       </section>
 
-      <!-- Ce que je recherche -->
-      <section class="section" id="recherche" aria-labelledby="recherche-title">
-        <div class="container">
-          <header class="section__head">
-            <span class="section__index">01</span>
-            <h2 class="section__title" id="recherche-title">Ce que je recherche</h2>
-          </header>
-
-          <dl class="wanted">
-            <div>
-              <dt>type</dt>
-              <dd>Stage de fin d'études, BUT Informatique (3ᵉ année)</dd>
-            </div>
-            <div>
-              <dt>période</dt>
-              <dd>13 à 16 semaines, entre le 15 mars et le 2 juillet 2027</dd>
-            </div>
-            <div>
-              <dt>lieu</dt>
-              <dd>Dijon / Pontarlier, France</dd>
-            </div>
-            <div class="wanted__wide">
-              <dt>domaines</dt>
-              <dd>Développement d'applications (web, logiciel) · Data / Business Intelligence · Support</dd>
-            </div>
-            <div>
-              <dt>permis</dt>
-              <dd>Permis B, non véhiculé</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
       <!-- Expérience -->
       <section class="section" id="experience" aria-labelledby="experience-title">
         <div class="container">
           <header class="section__head">
-            <span class="section__index">02</span>
             <h2 class="section__title" id="experience-title">Expérience</h2>
           </header>
+
+          <article class="next-step">
+            <div class="next-step__head">
+              <span class="next-step__badge">Stage</span>
+              <p class="next-step__company">FILAB</p>
+              <p class="next-step__role">Stagiaire développement &amp; migration applicative</p>
+              <p class="next-step__meta">15 mars → 30 juin 2027 · Saint-Apollinaire (21), au sein du Pôle Informatique</p>
+            </div>
+            <div class="next-step__body">
+              <p>FILAB est un laboratoire d'analyse, d'expertise et de R&amp;D en chimie et matériaux, qui travaille notamment pour la pharmacie, les dispositifs médicaux, la cosmétique et l'aéronautique.</p>
+              <h3>Mes missions</h3>
+              <ul>
+                <li><strong>Réécriture applicative</strong> : porter le logiciel interne Fil'hub de C# vers Python, en veillant à la maintenabilité, à la structure du code et à la continuité des fonctionnalités.</li>
+                <li><strong>Migration de base de données</strong> : migrer les données et adapter la couche de persistance d'Azure vers MariaDB en local, en utilisant les structures JSON selon les besoins métier.</li>
+                <li><strong>Fiabilisation et tests</strong> : tester les flux, sécuriser les échanges de données, documenter l'architecture et accompagner le déploiement avec l'équipe informatique.</li>
+              </ul>
+              <ul class="tags">
+                <li class="tag">Python</li>
+                <li class="tag">C#</li>
+                <li class="tag">MariaDB</li>
+                <li class="tag">JSON</li>
+                <li class="tag">Azure</li>
+                <li class="tag">Migration</li>
+              </ul>
+            </div>
+          </article>
 
           <ol class="timeline">
             <li>
@@ -220,7 +241,6 @@
       <section class="section" id="projets" aria-labelledby="projets-title">
         <div class="container">
           <header class="section__head">
-            <span class="section__index">03</span>
             <h2 class="section__title" id="projets-title">Projets</h2>
           </header>
           <p class="section__note">Survolez ou cliquez sur l'image d'un projet pour voir ses captures d'écran.</p>
@@ -395,7 +415,6 @@
       <section class="section" id="competences" aria-labelledby="competences-title">
         <div class="container">
           <header class="section__head">
-            <span class="section__index">04</span>
             <h2 class="section__title" id="competences-title">Compétences</h2>
           </header>
 
@@ -520,7 +539,7 @@
               <div class="skills__row">
                 <h4>Au quotidien</h4>
                 <ul class="tags">
-                  <li class="tag tag--ai">Claude (code)</li>
+                  <li class="tag tag--ai">Claude</li>
                   <li class="tag">ChatGPT</li>
                   <li class="tag">Gemini</li>
                   <li class="tag">Copilot</li>
@@ -572,7 +591,6 @@
       <section class="section" id="savoir-etre" aria-labelledby="savoir-etre-title">
         <div class="container">
           <header class="section__head">
-            <span class="section__index">05</span>
             <h2 class="section__title" id="savoir-etre-title">Savoir-être</h2>
           </header>
 
@@ -612,7 +630,6 @@
       <section class="section" id="formation" aria-labelledby="formation-title">
         <div class="container">
           <header class="section__head">
-            <span class="section__index">06</span>
             <h2 class="section__title" id="formation-title">Formation</h2>
           </header>
 
@@ -649,7 +666,6 @@
       <section class="section" id="certifications" aria-labelledby="certifications-title">
         <div class="container">
           <header class="section__head">
-            <span class="section__index">07</span>
             <h2 class="section__title" id="certifications-title">Certifications</h2>
           </header>
 
@@ -719,7 +735,6 @@
       <section class="section" id="interets" aria-labelledby="interets-title">
         <div class="container">
           <header class="section__head">
-            <span class="section__index">08</span>
             <h2 class="section__title" id="interets-title">Centres d'intérêt</h2>
           </header>
 
@@ -743,17 +758,20 @@
         <div class="container">
           <div class="screen contact__panel">
             <header class="section__head">
-              <span class="section__index">09</span>
               <h2 class="section__title" id="contact-title">Contact</h2>
             </header>
 
             <p class="contact__lead">
-              Un stage de 13 à 16 semaines entre le 15 mars et le 2 juillet 2027 ? Écrivez-moi ou retrouvez-moi sur
-              LinkedIn.
+              Une question, une opportunité ou simplement envie d'échanger ? Écrivez-moi ou retrouvez-moi sur LinkedIn.
             </p>
             <ul class="contact__links">
-              <li>
-                <a class="button" href="mailto:timeo.javaux@iut-dijon.u-bourgogne.fr">Mail</a>
+              <li class="mail">
+                <a class="button mail__toggle" href="mailto:timeo.javaux@iut-dijon.u-bourgogne.fr" aria-controls="mail-menu">Mail</a>
+                <div class="mail__menu" id="mail-menu" hidden>
+                  <p class="mail__address">timeo.javaux@iut-dijon.u-bourgogne.fr</p>
+                  <a class="mail__option" href="mailto:timeo.javaux@iut-dijon.u-bourgogne.fr">Écrire un mail</a>
+                  <button class="mail__option mail__copy" type="button">Copier l'adresse</button>
+                </div>
               </li>
               <li>
                 <a class="button" href="https://linkedin.com/in/timeojavaux" target="_blank" rel="noopener">LinkedIn</a>
@@ -794,6 +812,7 @@
       </div>
       <div class="viewer__stage">
         <img class="viewer__image" alt="" />
+        <video class="viewer__video" controls muted loop playsinline hidden></video>
         <button class="viewer__nav viewer__nav--prev" type="button" aria-label="Image précédente">←</button>
         <button class="viewer__nav viewer__nav--next" type="button" aria-label="Image suivante">→</button>
       </div>
@@ -801,7 +820,10 @@
     <dialog class="drawer" aria-labelledby="drawer-title">
       <div class="drawer__bar">
         <span>En savoir plus</span>
-        <button class="drawer__close" type="button">fermer ×</button>
+        <div class="drawer__actions">
+          <button class="drawer__copy" type="button">copier le lien</button>
+          <button class="drawer__close" type="button">fermer ×</button>
+        </div>
       </div>
       <div class="drawer__content detail"></div>
     </dialog>
@@ -936,13 +958,6 @@
         semaines.
       </p>
 
-      <div class="stats">
-        <div><strong>3</strong><span>sprints de 2 semaines, avec livraison au client</span></div>
-        <div><strong>4</strong><span>profils : client, serveur, cuisinier, gérant</span></div>
-        <div><strong>13</strong><span>tables dans la base de données</span></div>
-        <div><strong>680+</strong><span>tests automatisés (API et interface)</span></div>
-      </div>
-
       <h3>Contexte</h3>
       <p>
         Le sujet est un appel d'offre du département informatique de l'IUT (sujet pédagogique : le bar n'est pas
@@ -1073,13 +1088,6 @@
         utilisés à l'IUT : installeurs, tutoriels, versions portables et clés de licence.
       </p>
 
-      <div class="stats">
-        <div><strong>7</strong><span>domaines audités, du code à l'accessibilité</span></div>
-        <div><strong>59→0</strong><span>erreurs de compilation TypeScript</span></div>
-        <div><strong>0→11</strong><span>tests unitaires côté serveur</span></div>
-        <div><strong>-40 %</strong><span>de poids sur les fichiers texte (Gzip)</span></div>
-      </div>
-
       <h3>Contexte</h3>
       <p>
         La mission se déroule en deux temps. D'abord un <strong>audit</strong> de l'application entière (front-end,
@@ -1158,13 +1166,6 @@
         rentrée dès l'été : cours rapides, QCM d'auto-évaluation et exercices, dans les matières jugées difficiles comme
         les mathématiques ou l'algorithmique.
       </p>
-
-      <div class="stats">
-        <div><strong>3</strong><span>sprints Scrum, après un sprint 0 d'analyse</span></div>
-        <div><strong>2</strong><span>profils : étudiant et directeur d'études</span></div>
-        <div><strong>13</strong><span>tables dans la base de données</span></div>
-        <div><strong>2</strong><span>langues d'interface : français et anglais</span></div>
-      </div>
 
       <h3>Contexte</h3>
       <p>
@@ -1249,13 +1250,6 @@
         Un jeu 2D d'adresse en C# : on incarne Rémy, le petit rat cuisinier, qui déplace une marmite pour attraper les
         bons ingrédients qui tombent du plafond. C'était notre premier vrai projet d'envergure en équipe.
       </p>
-
-      <div class="stats">
-        <div><strong>5</strong><span>écrans : menu, jeu, fin de partie, scores, options</span></div>
-        <div><strong>3</strong><span>recettes bonus à réaliser en cours de partie</span></div>
-        <div><strong>2</strong><span>langues : français et anglais</span></div>
-        <div><strong>18</strong><span>tests unitaires (déplacements, collisions, sauvegarde)</span></div>
-      </div>
 
       <h3>Contexte</h3>
       <p>

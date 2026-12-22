@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://timeojavaux.fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timeojavaux.fr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://timeojavaux.fr/en/" />
+  </url>
+  <url>
+    <loc>https://timeojavaux.fr/en/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timeojavaux.fr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://timeojavaux.fr/en/" />
+  </url>
+</urlset>
