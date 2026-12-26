@@ -158,19 +158,19 @@
 }
 
 .tag {
-  padding: 5px 8px;
+  padding: 3px 8px 2px;
   border-radius: 5px;
   background: var(--tag);
   color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  line-height: 1.1;
 }
 
 .tag--main {
-  padding: 8px 12px;
+  padding: 6px 12px 5px;
   background: var(--accent);
-  font-size: 0.95rem;
+  font-size: 1.35rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -302,8 +302,8 @@
 
 .timeline__org {
   margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
   color: var(--muted);
 }
 
@@ -350,7 +350,7 @@
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
 
@@ -363,34 +363,58 @@
   background: var(--paper);
 }
 
-/* Vignette : un petit écran thermique, ou la capture du projet */
+/* Vignette : la première capture du projet, vue « à la caméra thermique »
+   (un quart de ses vraies couleurs reste visible), qui reprend ses couleurs au survol */
 .project__media {
-  --radius-screen: var(--radius);
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   padding: 0;
+  overflow: hidden;
   border: 0;
-}
-
-button.project__media:enabled {
+  border-radius: var(--radius);
+  background: var(--screen);
   cursor: zoom-in;
 }
 
-.project__media img {
+/* Lignes de balayage, comme sur l'écran d'accueil */
+.project__media::after {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 4px);
+  transition: opacity 0.3s;
+}
+
+.project__shot {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.25s;
+  object-position: top center;
 }
 
-.project:hover .project__media img,
-.project__media:focus-visible img {
+.project__shot--heat {
+  filter: url(#thermal);
+}
+
+.project__shot--color {
+  opacity: 0.25;
+  transition: opacity 0.3s;
+}
+
+.project__media:hover .project__shot--color,
+.project__media:focus-visible .project__shot--color {
   opacity: 1;
+}
+
+.project__media:hover::after,
+.project__media:focus-visible::after {
+  opacity: 0;
 }
 
 /* Pastille « loupe + nombre d'images » */
@@ -454,40 +478,35 @@ button.project__media:enabled {
   margin-top: 12px;
 }
 
-/* Projet en cours : bordure verte et halo qui « respire » */
-.project--current {
-  position: relative;
-  border-color: var(--accent);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent), transparent 85%),
-    0 0 26px color-mix(in srgb, var(--accent), transparent 72%);
-  animation: aura 3.5s ease-in-out infinite;
+/* Projet principal : carte sur toute la largeur, grande capture à gauche */
+.project--featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 10px;
 }
 
-@keyframes aura {
-  50% {
-    box-shadow:
-      0 0 0 6px color-mix(in srgb, var(--accent), transparent 80%),
-      0 0 40px color-mix(in srgb, var(--accent), transparent 62%);
-  }
+.project--featured .project__media {
+  height: 100%;
+  min-height: 340px;
+  aspect-ratio: auto;
 }
 
-.project__badge {
-  position: absolute;
-  top: -13px;
-  left: 18px;
-  z-index: 5;
-  padding: 1px 10px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--font-ui);
-  font-size: 1.1rem;
-  line-height: 1.3;
+.project--featured .project__body {
+  padding: 16px 16px 8px 18px;
 }
 
-/* Projet à venir : simple cadre en pointillés */
+.project--featured h3 {
+  font-size: 1.6rem;
+}
+
+.project--featured p {
+  font-size: 1rem;
+}
+
+/* Projet à venir : simple cadre en pointillés, sur toute la largeur */
 .project--planned {
+  grid-column: 1 / -1;
   justify-content: center;
   border: 2px dashed var(--accent);
   background: transparent;
@@ -495,38 +514,23 @@ button.project__media:enabled {
 
 .project--planned .project__body {
   flex: 0;
+  max-width: 75ch;
 }
 
-/* Carte GitHub */
-.project--link {
-  justify-content: space-between;
-  padding: 22px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  text-decoration: none;
-}
-
-.project--link h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2.6rem;
-  text-transform: uppercase;
-}
-
-.project--link p {
-  flex: 0;
-}
-
-.project--link .arrow {
+/* Lien vers GitHub, sous la grille des projets */
+.projects__more {
+  margin-top: 22px;
   font-family: var(--font-ui);
-  font-size: 3rem;
-  line-height: 1;
-  transition: transform 0.15s;
+  font-size: 1.4rem;
 }
 
-.project--link:hover .arrow {
-  transform: translateX(8px);
+.projects__more a {
+  color: var(--accent-text);
+  text-underline-offset: 4px;
+}
+
+.projects__more a:hover {
+  color: var(--ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -576,9 +580,17 @@ button.project__media:enabled {
 }
 
 .skills__row h4 {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+/* Compétences secondaires : des notions, donc des étiquettes plus discrètes
+   que celles de la stack principale */
+.skills__group .tag:not(.tag--ai) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #a3a69f;
+  color: var(--muted);
 }
 
 .skills__row p {
@@ -595,31 +607,30 @@ button.project__media:enabled {
    Savoir-être
    -------------------------------------------------------------------------- */
 
-.cards {
+.qualities {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 48px;
 }
 
-.cards > li {
-  padding: 18px;
-  border: 1.5px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--paper);
+/* Une qualité par ligne : son nom, puis la preuve en une phrase */
+.qualities > div {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid var(--rule);
 }
 
-.cards h3 {
-  margin-bottom: 6px;
+.qualities dt {
   font-family: var(--font-ui);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.1;
+  font-size: 1.35rem;
+  line-height: 1.2;
   color: var(--accent-text);
 }
 
-.cards p {
-  font-size: 0.92rem;
-  color: var(--muted);
+.qualities dd {
+  font-size: 0.95rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -669,8 +680,8 @@ button.project__media:enabled {
   margin-bottom: 4px;
   border-bottom: 1px solid var(--rule);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
   overflow-wrap: anywhere;
 }
 
@@ -1006,7 +1017,7 @@ button.project__media:enabled {
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--rule);
-  font-family: var(--font-mono);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
   font-size: 0.85em;
 }
 
@@ -1030,8 +1041,8 @@ button.project__media:enabled {
 .detail figcaption {
   padding: 6px 12px;
   border-top: 1.5px solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
 }
 
 /* Schéma d'architecture (SVG dans les fiches) */
@@ -1048,8 +1059,8 @@ button.project__media:enabled {
 }
 
 .diagram text {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 17px;
   text-anchor: middle;
   fill: var(--ink);
 }
@@ -1089,8 +1100,8 @@ button.project__media:enabled {
 
 .detail__note {
   margin-top: 24px !important;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
   color: var(--muted);
 }
 
@@ -1128,7 +1139,6 @@ button.project__media:enabled {
 
 @media (max-width: 960px) {
   .projects,
-  .cards,
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1140,9 +1150,24 @@ button.project__media:enabled {
 
 @media (max-width: 720px) {
   .projects,
-  .cards,
+  .project--featured,
+  .qualities,
   .next-step {
     grid-template-columns: 1fr;
+  }
+
+  .project--featured .project__media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project--featured .project__body {
+    padding: 14px 8px 8px;
+  }
+
+  .qualities > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
   .timeline > li,

@@ -3,11 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Timéo Javaux · Portfolio</title>
+    <title>Timéo Javaux · Développeur, étudiant en BUT Informatique</title>
     <meta
       name="description"
       content="Portfolio de Timéo Javaux, étudiant en 3e année de BUT Informatique à Dijon : développement, data et électronique."
     />
+
+    <meta name="author" content="Timéo Javaux" />
 
     <link rel="icon" href="img/logo.png" type="image/png" />
     <link rel="canonical" href="https://timeojavaux.fr/" />
@@ -15,10 +17,15 @@
     <link rel="alternate" hreflang="en" href="https://timeojavaux.fr/en/" />
     <link rel="alternate" hreflang="x-default" href="https://timeojavaux.fr/" />
 
-    <meta property="og:title" content="Timéo Javaux · Portfolio" />
-    <meta property="og:description" content="Étudiant en BUT Informatique à Dijon : développement, data et électronique." />
+    <meta property="og:title" content="Timéo Javaux · Développeur, étudiant en BUT Informatique" />
+    <meta property="og:description" content="Portfolio de Timéo Javaux, étudiant en 3e année de BUT Informatique à Dijon : projets web et logiciels, stages, compétences et contact." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://timeojavaux.fr/" />
+    <meta property="og:image" content="https://timeojavaux.fr/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Timéo Javaux, étudiant en BUT Informatique à Dijon" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="fr_FR" />
 
     <!-- Polices hébergées sur le site ; les trois visibles dès l'ouverture sont préchargées -->
@@ -186,13 +193,10 @@
                 <h3>Stagiaire Business Intelligence</h3>
                 <p class="timeline__org">CHU Dijon Bourgogne</p>
                 <ul>
-                  <li>Recueil des besoins des utilisateurs.</li>
                   <li>Analyse de données hospitalières (Big Data) en SQL.</li>
-                  <li>Mise à disposition de rapports d'aide à la prise de décision.</li>
-                  <li>Création de tableaux de bord avec SAP BusinessObjects.</li>
-                  <li>Suivi au quotidien des demandes des utilisateurs.</li>
-                  <li>Accompagnement et formation des utilisateurs à la prise en main des outils.</li>
-                  <li>Gestion des accès et participation aux revues de droits applicatifs.</li>
+                  <li>Rapports d'aide à la décision et tableaux de bord avec SAP BusinessObjects.</li>
+                  <li>Recueil des besoins, suivi des demandes et formation des utilisateurs.</li>
+                  <li>Gestion des accès et revues de droits applicatifs.</li>
                 </ul>
                 <ul class="tags">
                   <li class="tag">Stage</li>
@@ -202,7 +206,7 @@
                   <li class="tag">Business Intelligence</li>
                   <li class="tag">Recueil de besoins</li>
                 </ul>
-                <button class="more" type="button" data-detail="chu">En savoir plus →</button>
+                <button class="more" type="button" data-detail="chu">En savoir plus</button>
               </div>
             </li>
 
@@ -215,20 +219,13 @@
                 <h3>Conseiller de vente</h3>
                 <p class="timeline__org">L'Entrepôt du Bricolage</p>
                 <ul>
-                  <li>Rayons sanitaire, carrelage, éclairage et peinture.</li>
-                  <li>Accueil et recueil des besoins techniques des clients.</li>
-                  <li>Conseil personnalisé et orientation vers les solutions adaptées.</li>
-                  <li>Gestion des stocks et organisation logistique des rayons.</li>
-                  <li>Développement de l'aisance relationnelle.</li>
-                  <li>Apprentissage sur le terrain au quotidien et en autonomie.</li>
+                  <li>Conseil aux clients sur quatre rayons : sanitaire, carrelage, éclairage et peinture.</li>
+                  <li>Gestion des stocks et organisation des rayons, en autonomie.</li>
                 </ul>
                 <ul class="tags">
                   <li class="tag">Saisonnier</li>
-                  <li class="tag">Conseiller de vente</li>
-                  <li class="tag">Recueil de besoins</li>
-                  <li class="tag">Polyvalence</li>
+                  <li class="tag">Relation client</li>
                   <li class="tag">Autonomie</li>
-                  <li class="tag">Relationnel</li>
                 </ul>
               </div>
             </li>
@@ -242,19 +239,19 @@
           <header class="section__head">
             <h2 class="section__title" id="projets-title">Projets</h2>
           </header>
-          <p class="section__note">Survolez ou cliquez sur l'image d'un projet pour voir ses captures d'écran.</p>
+          <p class="section__note">Cliquez sur une image pour parcourir toutes les captures du projet.</p>
 
           <!-- Captures -->
           <div class="projects">
-            <article class="project project--current">
-              <span class="project__badge">● en cours</span>
-              <button class="project__media screen" type="button" data-project="antre2verres" data-seed="1"></button>
+            <article class="project project--featured">
+              <button class="project__media" type="button" data-project="antre2verres"></button>
               <div class="project__body">
-                <span class="project__date">Depuis sept. 2026</span>
+                <span class="project__date">Sept. → déc. 2026</span>
                 <h3>Antre2Verres (client/serveur)</h3>
                 <p>
-                  Après avoir remporté l'appel d'offre, notre équipe développe en 3 sprints une plateforme web
-                  client/serveur pour transformer numériquement un bar-restaurant à Dijon.
+                  Après avoir remporté l'appel d'offre, notre équipe a développé en 3 sprints une plateforme web
+                  client/serveur pour faire passer un bar-restaurant de Dijon au numérique. Projet livré et validé
+                  par le client en décembre 2026.
                 </p>
                 <ul class="tags">
                   <li class="tag">Client</li>
@@ -268,13 +265,69 @@
                   <li class="tag">Scrum</li>
                 </ul>
                 <div class="project__actions">
-                  <button class="more" type="button" data-detail="antre2verres">En savoir plus →</button>
+                  <button class="more" type="button" data-detail="antre2verres">En savoir plus</button>
                 </div>
               </div>
             </article>
 
             <article class="project">
-              <div class="project__media screen" data-seed="2" aria-hidden="true"></div>
+              <button class="project__media" type="button" data-project="de-but"></button>
+              <div class="project__body">
+                <span class="project__date">Semestre 3 · 2025</span>
+                <h3>DE-BUT</h3>
+                <p>
+                  Application client/serveur pour les futurs étudiants en BUT Informatique : QCM, exercices et cours
+                  interactifs, comptes étudiants et enseignants. UML, PHP/HTML/CSS côté client, base de données SQL,
+                  GitHub et respect des normes d'accessibilité.
+                </p>
+                <ul class="tags">
+                  <li class="tag">PHP</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">GitHub</li>
+                  <li class="tag">Équipe</li>
+                </ul>
+                <div class="project__actions">
+                  <button class="more" type="button" data-detail="de-but">En savoir plus</button>
+                  <a
+                    class="more more--ghost"
+                    href="https://github.com/timeojavaux/SAE-Website-DEBUT"
+                    target="_blank"
+                    rel="noopener"
+                    >Code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <button class="project__media" type="button" data-project="ratatouille"></button>
+              <div class="project__body">
+                <span class="project__date">Semestre 2 · 2025</span>
+                <h3>Jeu 2D « Ratatouille »</h3>
+                <p>
+                  Jeu rétro 2D en C# développé en équipe à partir d'un framework et d'un cahier des charges : conception
+                  UML, programmation orientée objet, GitHub, tests unitaires et internationalisation.
+                </p>
+                <ul class="tags">
+                  <li class="tag">C#</li>
+                  <li class="tag">Framework</li>
+                  <li class="tag">GitHub</li>
+                  <li class="tag">Équipe</li>
+                </ul>
+                <div class="project__actions">
+                  <button class="more" type="button" data-detail="ratatouille">En savoir plus</button>
+                  <a
+                    class="more more--ghost"
+                    href="https://github.com/timeojavaux/SAE-Game-Ratatouille"
+                    target="_blank"
+                    rel="noopener"
+                    >Code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
               <div class="project__body">
                 <span class="project__date">Semestre 4 · 2026</span>
                 <h3>Audit et optimisation d'une application web</h3>
@@ -292,70 +345,12 @@
                   <li class="tag">PHP</li>
                 </ul>
                 <div class="project__actions">
-                  <button class="more" type="button" data-detail="audit-softs">En savoir plus →</button>
+                  <button class="more" type="button" data-detail="audit-softs">En savoir plus</button>
                 </div>
               </div>
             </article>
 
             <article class="project">
-              <button class="project__media screen" type="button" data-project="de-but" data-seed="3"></button>
-              <div class="project__body">
-                <span class="project__date">Semestre 3 · 2025</span>
-                <h3>DE-BUT</h3>
-                <p>
-                  Application client/serveur pour les futurs étudiants en BUT Informatique : QCM, exercices et cours
-                  interactifs, comptes étudiants et enseignants. UML, PHP/HTML/CSS côté client, base de données SQL,
-                  GitHub et respect des normes d'accessibilité.
-                </p>
-                <ul class="tags">
-                  <li class="tag">PHP</li>
-                  <li class="tag">SQL</li>
-                  <li class="tag">GitHub</li>
-                  <li class="tag">Équipe</li>
-                </ul>
-                <div class="project__actions">
-                  <button class="more" type="button" data-detail="de-but">En savoir plus →</button>
-                  <a
-                    class="more more--ghost"
-                    href="https://github.com/timeojavaux/SAE-Website-DEBUT"
-                    target="_blank"
-                    rel="noopener"
-                    >Code ↗</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="project">
-              <button class="project__media screen" type="button" data-project="ratatouille" data-seed="4"></button>
-              <div class="project__body">
-                <span class="project__date">Semestre 2 · 2025</span>
-                <h3>Jeu 2D « Ratatouille »</h3>
-                <p>
-                  Jeu rétro 2D en C# développé en équipe à partir d'un framework et d'un cahier des charges : conception
-                  UML, programmation orientée objet, GitHub, tests unitaires et internationalisation.
-                </p>
-                <ul class="tags">
-                  <li class="tag">C#</li>
-                  <li class="tag">Framework</li>
-                  <li class="tag">GitHub</li>
-                  <li class="tag">Équipe</li>
-                </ul>
-                <div class="project__actions">
-                  <button class="more" type="button" data-detail="ratatouille">En savoir plus →</button>
-                  <a
-                    class="more more--ghost"
-                    href="https://github.com/timeojavaux/SAE-Game-Ratatouille"
-                    target="_blank"
-                    rel="noopener"
-                    >Code ↗</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="project">
-              <div class="project__media screen" data-seed="5" aria-hidden="true"></div>
               <div class="project__body">
                 <span class="project__date">Depuis 2026</span>
                 <h3>Ce portfolio</h3>
@@ -372,7 +367,7 @@
                   <li class="tag">GitHub</li>
                 </ul>
                 <div class="project__actions">
-                  <button class="more" type="button" data-detail="portfolio">En savoir plus →</button>
+                  <button class="more" type="button" data-detail="portfolio">En savoir plus</button>
                   <a
                     class="more more--ghost"
                     href="https://github.com/timeojavaux/timeojavaux.github.io"
@@ -384,22 +379,18 @@
               </div>
             </article>
 
-            <a class="project project--link" href="https://github.com/timeojavaux" target="_blank" rel="noopener">
-              <h3>GitHub</h3>
-              <p>Tous mes dépôts et mes contributions.</p>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
             <article class="project project--planned">
               <div class="project__body">
                 <span class="project__date">Prochainement</span>
-                <h3>Serveur maison sur Raspberry Pi</h3>
+                <h3>Serveur maison</h3>
                 <p>
-                  Projet personnel : monter mon propre petit serveur pour expérimenter différents projets, comme des
-                  bots, le stockage de mes photos ou l'hébergement de sites. Le but par la suite sera d'utiliser le
-                  serveur avec de l'électronique (Arduino) afin d'expérimenter la domotique.
+                  Projet personnel : monter mon propre petit serveur à la maison, sur un Raspberry Pi ou sur un mini PC.
+                  L'idée est de m'en servir pour expérimenter : héberger des bots et des sites, stocker mes photos, puis
+                  le relier à de l'électronique (Arduino) pour tester la domotique.
                 </p>
                 <ul class="tags">
                   <li class="tag">Raspberry Pi</li>
+                  <li class="tag">Mini PC</li>
                   <li class="tag">Auto-hébergement</li>
                   <li class="tag">Bots</li>
                   <li class="tag">Électronique</li>
@@ -407,6 +398,10 @@
               </div>
             </article>
           </div>
+
+          <p class="projects__more">
+            <a href="https://github.com/timeojavaux" target="_blank" rel="noopener">Tous mes dépôts et contributions sur GitHub ↗</a>
+          </p>
         </div>
       </section>
 
@@ -438,7 +433,6 @@
                 <h4>Web</h4>
                 <ul class="tags">
                   <li class="tag">WordPress</li>
-                  <li class="tag">Angular</li>
                 </ul>
               </div>
               <div class="skills__row">
@@ -541,12 +535,12 @@
                   <li class="tag tag--ai">Claude</li>
                   <li class="tag">ChatGPT</li>
                   <li class="tag">Gemini</li>
-                  <li class="tag">Copilot</li>
                 </ul>
               </div>
               <div class="skills__row">
                 <h4>Testés</h4>
                 <ul class="tags">
+                  <li class="tag">Copilot</li>
                   <li class="tag">Humata</li>
                   <li class="tag">DeepSeek</li>
                 </ul>
@@ -593,35 +587,32 @@
             <h2 class="section__title" id="savoir-etre-title">Savoir-être</h2>
           </header>
 
-          <ul class="cards">
-            <li>
-              <h3>Recueil de besoins</h3>
-              <p>
-                Auprès des utilisateurs du CHU comme des clients en magasin : écouter, reformuler, proposer la bonne
-                solution.
-              </p>
-            </li>
-            <li>
-              <h3>Pédagogie</h3>
-              <p>Accompagnement et formation des utilisateurs à la prise en main des outils de reporting.</p>
-            </li>
-            <li>
-              <h3>Travail en équipe</h3>
-              <p>Projets menés à plusieurs, en sprints Scrum, avec versionnage sous Git et GitHub.</p>
-            </li>
-            <li>
-              <h3>Autonomie</h3>
-              <p>Apprentissage sur le terrain et projets personnels menés seul, comme ce portfolio.</p>
-            </li>
-            <li>
-              <h3>Polyvalence</h3>
-              <p>Du développement à la data et au support, et quatre rayons différents en magasin.</p>
-            </li>
-            <li>
-              <h3>Relationnel</h3>
-              <p>Aisance développée au contact quotidien des clients et des équipes.</p>
-            </li>
-          </ul>
+          <dl class="qualities">
+            <div>
+              <dt>Recueil de besoins</dt>
+              <dd>Auprès des utilisateurs du CHU comme des clients en magasin : écouter, reformuler, proposer la bonne solution.</dd>
+            </div>
+            <div>
+              <dt>Pédagogie</dt>
+              <dd>Accompagnement et formation des utilisateurs à la prise en main des outils de reporting.</dd>
+            </div>
+            <div>
+              <dt>Travail en équipe</dt>
+              <dd>Projets menés à plusieurs, en sprints Scrum, avec versionnage sous Git et GitHub.</dd>
+            </div>
+            <div>
+              <dt>Autonomie</dt>
+              <dd>Apprentissage sur le terrain et projets personnels menés seul, comme ce portfolio.</dd>
+            </div>
+            <div>
+              <dt>Polyvalence</dt>
+              <dd>Du développement à la data et au support, et quatre rayons différents en magasin.</dd>
+            </div>
+            <div>
+              <dt>Relationnel</dt>
+              <dd>Aisance développée au contact quotidien des clients et des équipes.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -803,6 +794,19 @@
       <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>
     </a>
 
+    <!-- Filtre « caméra thermique » appliqué aux vignettes des projets :
+         la luminosité de chaque pixel devient une couleur, du plus sombre (froid) au plus clair (chaud) -->
+    <svg class="visually-hidden" aria-hidden="true" focusable="false">
+      <filter id="thermal" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.07 0.14 0.30 0.80 0.95 0.97" />
+          <feFuncG type="table" tableValues="0.07 0.22 0.40 0.40 0.68 0.93" />
+          <feFuncB type="table" tableValues="0.07 0.23 0.38 0.24 0.42 0.86" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
+
     <dialog class="viewer" aria-labelledby="viewer-title">
       <div class="viewer__bar">
         <span id="viewer-title"></span>
@@ -949,7 +953,7 @@
     </template>
     <template id="detail-antre2verres">
       <h2 id="drawer-title">Antre2Verres</h2>
-      <p class="detail__meta">SAÉ 5.01 · BUT Informatique 3ᵉ année · équipe WeSharp (4 étudiants) · depuis sept. 2026</p>
+      <p class="detail__meta">SAÉ 5.01 · BUT Informatique 3ᵉ année · équipe WeSharp (4 étudiants) · sept. → déc. 2026</p>
       <p class="detail__lead">
         Plateforme web de prise de commandes et de réservation pour une taverne médiévale-fantastique de Dijon, où
         commandes et réservations se font encore à la main (sujet pédagogique, le bar n'est pas un vrai client). Un projet
@@ -988,7 +992,7 @@
       <ul>
         <li><strong>Serveurs</strong> : prise de commande, suivi des tables et des consommations, facturation (en terrasse, totale ou partielle).</li>
         <li><strong>Cuisine</strong> : écran KDS mis à jour en temps réel, commandes classées par priorité, temps d'attente ajustable.</li>
-        <li><strong>Gérant</strong> : gestion de la carte (ajout, disponibilité, mise en avant), des tables et de leurs QR codes, planning des réservations et statistiques.</li>
+        <li><strong>Gérant</strong> : gestion de la carte (ajout, disponibilité, mise en avant), des tables et de leurs QR codes et planning des réservations.</li>
       </ul>
 
       <h3>Architecture</h3>
@@ -1036,7 +1040,7 @@
         <li>Gestion des droits par rôle, documentée dans une matrice qui liste chaque page et chaque route de l'API.</li>
         <li>Échanges chiffrés en HTTPS, en-têtes de sécurité sur Nginx, secrets hors du dépôt.</li>
         <li>Tests unitaires avec <code>xUnit</code> et <code>Moq</code> côté serveur, <code>Vitest</code> côté Angular.</li>
-        <li>Test de montée en charge avec <strong>k6</strong> : une soirée de rush réaliste, puis des paliers jusqu'à 1 500 visiteurs simultanés pour trouver ce qui sature en premier.</li>
+        <li>Test de montée en charge avec <strong>k6</strong> : une soirée de rush réaliste, puis des paliers de plus en plus chargés. L'application reste stable jusqu'à environ 10 000 utilisateurs simultanés, et la mise en cache de la carte a fait passer son temps de réponse d'environ 480 ms à 7 ms.</li>
       </ul>
 
       <h3>Difficultés et apprentissages</h3>
@@ -1072,9 +1076,15 @@
 
       <h3>Résultat</h3>
       <p>
-        Appel d'offre remporté, puis application livrée par incréments à la fin de chaque sprint, avec démonstration
-        au client et planification du sprint suivant.
+        Appel d'offre remporté, puis application livrée en trois versions (Alpha, Beta, Release), avec une démonstration
+        au client à chaque fin de sprint. La version finale a été remise le 17 décembre 2026, avec son guide
+        d'installation et de maintenance.
       </p>
+      <ul>
+        <li><strong>21 user stories livrées sur 28</strong> (environ 75 %), toutes les fonctionnalités principales validées par le client.</li>
+        <li>Non réalisées faute de temps : les statistiques du gérant (chiffre d'affaires, produits les plus et les moins vendus).</li>
+        <li>Pistes d'évolution présentées au client : addition envoyée par e-mail, rappel de réservation la veille, plan de salle visuel, gestion des stocks.</li>
+      </ul>
 
       <p class="detail__note">Captures d'écran : cliquez sur l'image de la carte du projet.</p>
     </template>

@@ -29,7 +29,6 @@
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
   --font-ui: "VT323", "Courier New", monospace;
   --font-text: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   /* Mise en page */
   --gutter: 32px;
@@ -100,7 +99,7 @@ button {
 /* Texte rempli de lignes verticales, comme sur un écran cathodique */
 .scanline-text,
 .hero__title,
-.section__title {
+.contact .section__title {
   background: repeating-linear-gradient(
     90deg,
     var(--scan-color, var(--accent)) 0 3px,

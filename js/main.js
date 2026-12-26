@@ -3,7 +3,7 @@
 /* ==========================================================================
    Interactions du site
    --------------------------------------------------------------------------
-   1. Écrans thermiques (accueil + vignettes)   → rendu dans js/thermal.js
+   1. Écran thermique de l'accueil            → rendu dans js/thermal.js
    2. Captures d'écran des projets + visionneuse
    3. Panneau « En savoir plus » (+ liens directs du type /#antre2verres)
    4. Contact : menu du bouton « Mail »
@@ -56,8 +56,8 @@ function flash(button, message) {
   button.flashTimer = setTimeout(() => (button.textContent = button.dataset.label), 2000);
 }
 
-/* Écrans thermiques ------------------------------------------------------ */
-// Le rendu est dans js/thermal.js. L'accueil est animé, les vignettes sont fixes.
+/* Écran thermique de l'accueil ---------------------------------------------- */
+// Le rendu est dans js/thermal.js.
 
 const heroScreen = document.querySelector(".hero__screen");
 if (heroScreen) {
@@ -138,26 +138,31 @@ function setupMedia(media) {
   const title = media.closest(".project").querySelector("h3").textContent;
   const shots = shotsOf(media.dataset.project);
 
-  // Pas de capture : la vignette reste un simple écran thermique, sans clic possible
+  // Pas de capture : pas de vignette, la carte reste en texte seul
   if (shots.length === 0) {
-    media.disabled = true;
-    media.setAttribute("aria-hidden", "true");
+    media.remove();
     return;
   }
 
-  // L'aperçu (première capture) n'est téléchargé que lorsque la carte approche de l'écran
+  // La vignette est la première capture, affichée deux fois : en couleurs thermiques
+  // (filtre #thermal), puis en vraies couleurs par-dessus, qui apparaît au survol.
+  // Elle n'est téléchargée qu'à l'approche de la carte.
   const first = shots[0];
-  const preview = document.createElement(first.type === "video" ? "video" : "img");
-  if (first.type === "video") {
-    preview.muted = true;
-    preview.preload = "none";
-  } else {
-    preview.alt = "";
-    preview.loading = "lazy";
-    preview.decoding = "async";
-  }
-  preview.src = first.src;
-  media.append(preview);
+  ["project__shot project__shot--heat", "project__shot project__shot--color"].forEach((className) => {
+    const shot = document.createElement(first.type === "video" ? "video" : "img");
+    shot.className = className;
+    if (first.type === "video") {
+      shot.muted = true;
+      shot.preload = "metadata";
+    } else {
+      shot.alt = "";
+      shot.loading = "lazy";
+      shot.decoding = "async";
+    }
+    shot.src = first.src;
+    media.append(shot);
+  });
+
   media.insertAdjacentHTML(
     "beforeend",
     `<span class="project__zoom" aria-hidden="true">
@@ -169,15 +174,7 @@ function setupMedia(media) {
   media.addEventListener("click", () => openViewer(title, shots));
 }
 
-thumbs.forEach((media, index) => {
-  const canvas = document.createElement("canvas");
-  canvas.className = "screen__heat";
-  canvas.setAttribute("aria-hidden", "true");
-  media.prepend(canvas);
-  Thermal.create(canvas, { seed: Number(media.dataset.seed) || index + 1 });
-
-  if (media.dataset.project) setupMedia(media);
-});
+thumbs.forEach(setupMedia);
 
 viewer?.querySelector(".viewer__close").addEventListener("click", () => viewer.close());
 viewer?.addEventListener("click", (event) => {

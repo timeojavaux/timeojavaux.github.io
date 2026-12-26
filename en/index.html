@@ -3,11 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Timéo Javaux · Portfolio</title>
+    <title>Timéo Javaux · Developer, computer science student</title>
     <meta
       name="description"
       content="Portfolio of Timéo Javaux, third-year computer science student (BUT Informatique) in Dijon, France: software development, data and electronics."
     />
+
+    <meta name="author" content="Timéo Javaux" />
 
     <link rel="icon" href="../img/logo.png" type="image/png" />
     <link rel="canonical" href="https://timeojavaux.fr/en/" />
@@ -15,10 +17,15 @@
     <link rel="alternate" hreflang="en" href="https://timeojavaux.fr/en/" />
     <link rel="alternate" hreflang="x-default" href="https://timeojavaux.fr/" />
 
-    <meta property="og:title" content="Timéo Javaux · Portfolio" />
-    <meta property="og:description" content="Computer science student in Dijon, France: software development, data and electronics." />
+    <meta property="og:title" content="Timéo Javaux · Developer, computer science student" />
+    <meta property="og:description" content="Portfolio of Timéo Javaux, third-year computer science student in Dijon, France: web and software projects, internships, skills and contact." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://timeojavaux.fr/en/" />
+    <meta property="og:image" content="https://timeojavaux.fr/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Timéo Javaux, computer science student in Dijon, France" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="en_GB" />
 
     <!-- Polices hébergées sur le site ; les trois visibles dès l'ouverture sont préchargées -->
@@ -186,13 +193,10 @@
                 <h3>Business Intelligence Intern</h3>
                 <p class="timeline__org">CHU Dijon Bourgogne (University Hospital)</p>
                 <ul>
-                  <li>Gathered user requirements.</li>
                   <li>Analysed hospital data (Big Data) with SQL.</li>
-                  <li>Delivered reports to support decision-making.</li>
-                  <li>Built dashboards with SAP BusinessObjects.</li>
-                  <li>Handled day-to-day user requests.</li>
-                  <li>Supported and trained users on the reporting tools.</li>
-                  <li>Managed access rights and took part in application permission reviews.</li>
+                  <li>Built decision-support reports and dashboards with SAP BusinessObjects.</li>
+                  <li>Gathered requirements, handled user requests and trained users.</li>
+                  <li>Managed access rights and took part in permission reviews.</li>
                 </ul>
                 <ul class="tags">
                   <li class="tag">Internship</li>
@@ -202,7 +206,7 @@
                   <li class="tag">Business Intelligence</li>
                   <li class="tag">Requirements gathering</li>
                 </ul>
-                <button class="more" type="button" data-detail="chu">Learn more →</button>
+                <button class="more" type="button" data-detail="chu">Learn more</button>
               </div>
             </li>
 
@@ -215,20 +219,13 @@
                 <h3>Sales Advisor</h3>
                 <p class="timeline__org">L'Entrepôt du Bricolage (DIY retail)</p>
                 <ul>
-                  <li>Plumbing, tiling, lighting and paint departments.</li>
-                  <li>Welcomed customers and identified their technical needs.</li>
-                  <li>Gave tailored advice and pointed customers to the right solutions.</li>
-                  <li>Managed stock and department logistics.</li>
-                  <li>Built strong interpersonal skills.</li>
-                  <li>Learned on the job every day, independently.</li>
+                  <li>Advised customers across four departments: plumbing, tiling, lighting and paint.</li>
+                  <li>Managed stock and organised the departments, independently.</li>
                 </ul>
                 <ul class="tags">
                   <li class="tag">Seasonal</li>
-                  <li class="tag">Sales advisor</li>
-                  <li class="tag">Requirements gathering</li>
-                  <li class="tag">Versatility</li>
+                  <li class="tag">Customer service</li>
                   <li class="tag">Autonomy</li>
-                  <li class="tag">Interpersonal skills</li>
                 </ul>
               </div>
             </li>
@@ -242,19 +239,18 @@
           <header class="section__head">
             <h2 class="section__title" id="projets-title">Projects</h2>
           </header>
-          <p class="section__note">Hover over or click a project image to see its screenshots.</p>
+          <p class="section__note">Click an image to browse all of the project's screenshots.</p>
 
           <!-- Screenshots -->
           <div class="projects">
-            <article class="project project--current">
-              <span class="project__badge">● in progress</span>
-              <button class="project__media screen" type="button" data-project="antre2verres" data-seed="1"></button>
+            <article class="project project--featured">
+              <button class="project__media" type="button" data-project="antre2verres"></button>
               <div class="project__body">
-                <span class="project__date">Since Sept. 2026</span>
+                <span class="project__date">Sept. → Dec. 2026</span>
                 <h3>Antre2Verres (client/server)</h3>
                 <p>
-                  After winning the call for tenders, our team is building a client/server web platform in 3 sprints to
-                  digitally transform a bar-restaurant in Dijon.
+                  After winning the call for tenders, our team built a client/server web platform in 3 sprints to take
+                  a bar-restaurant in Dijon digital. Delivered and approved by the client in December 2026.
                 </p>
                 <ul class="tags">
                   <li class="tag">Client</li>
@@ -268,13 +264,69 @@
                   <li class="tag">Scrum</li>
                 </ul>
                 <div class="project__actions">
-                  <button class="more" type="button" data-detail="antre2verres">Learn more →</button>
+                  <button class="more" type="button" data-detail="antre2verres">Learn more</button>
                 </div>
               </div>
             </article>
 
             <article class="project">
-              <div class="project__media screen" data-seed="2" aria-hidden="true"></div>
+              <button class="project__media" type="button" data-project="de-but"></button>
+              <div class="project__body">
+                <span class="project__date">Semester 3 · 2025</span>
+                <h3>DE-BUT</h3>
+                <p>
+                  Client/server application for future computer science students: quizzes, exercises and interactive
+                  lessons, with student and teacher accounts. UML, PHP/HTML/CSS on the client side, SQL database, GitHub
+                  and accessibility standards.
+                </p>
+                <ul class="tags">
+                  <li class="tag">PHP</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">GitHub</li>
+                  <li class="tag">Teamwork</li>
+                </ul>
+                <div class="project__actions">
+                  <button class="more" type="button" data-detail="de-but">Learn more</button>
+                  <a
+                    class="more more--ghost"
+                    href="https://github.com/timeojavaux/SAE-Website-DEBUT"
+                    target="_blank"
+                    rel="noopener"
+                    >Code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <button class="project__media" type="button" data-project="ratatouille"></button>
+              <div class="project__body">
+                <span class="project__date">Semester 2 · 2025</span>
+                <h3>“Ratatouille” 2D game</h3>
+                <p>
+                  Retro 2D game in C#, built as a team from a framework and a detailed specification: UML design,
+                  object-oriented programming, GitHub, unit tests and internationalisation.
+                </p>
+                <ul class="tags">
+                  <li class="tag">C#</li>
+                  <li class="tag">Framework</li>
+                  <li class="tag">GitHub</li>
+                  <li class="tag">Teamwork</li>
+                </ul>
+                <div class="project__actions">
+                  <button class="more" type="button" data-detail="ratatouille">Learn more</button>
+                  <a
+                    class="more more--ghost"
+                    href="https://github.com/timeojavaux/SAE-Game-Ratatouille"
+                    target="_blank"
+                    rel="noopener"
+                    >Code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
               <div class="project__body">
                 <span class="project__date">Semester 4 · 2026</span>
                 <h3>Web application audit and optimisation</h3>
@@ -292,70 +344,12 @@
                   <li class="tag">PHP</li>
                 </ul>
                 <div class="project__actions">
-                  <button class="more" type="button" data-detail="audit-softs">Learn more →</button>
+                  <button class="more" type="button" data-detail="audit-softs">Learn more</button>
                 </div>
               </div>
             </article>
 
             <article class="project">
-              <button class="project__media screen" type="button" data-project="de-but" data-seed="3"></button>
-              <div class="project__body">
-                <span class="project__date">Semester 3 · 2025</span>
-                <h3>DE-BUT</h3>
-                <p>
-                  Client/server application for future computer science students: quizzes, exercises and interactive
-                  lessons, with student and teacher accounts. UML, PHP/HTML/CSS on the client side, SQL database, GitHub
-                  and accessibility standards.
-                </p>
-                <ul class="tags">
-                  <li class="tag">PHP</li>
-                  <li class="tag">SQL</li>
-                  <li class="tag">GitHub</li>
-                  <li class="tag">Teamwork</li>
-                </ul>
-                <div class="project__actions">
-                  <button class="more" type="button" data-detail="de-but">Learn more →</button>
-                  <a
-                    class="more more--ghost"
-                    href="https://github.com/timeojavaux/SAE-Website-DEBUT"
-                    target="_blank"
-                    rel="noopener"
-                    >Code ↗</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="project">
-              <button class="project__media screen" type="button" data-project="ratatouille" data-seed="4"></button>
-              <div class="project__body">
-                <span class="project__date">Semester 2 · 2025</span>
-                <h3>“Ratatouille” 2D game</h3>
-                <p>
-                  Retro 2D game in C#, built as a team from a framework and a detailed specification: UML design,
-                  object-oriented programming, GitHub, unit tests and internationalisation.
-                </p>
-                <ul class="tags">
-                  <li class="tag">C#</li>
-                  <li class="tag">Framework</li>
-                  <li class="tag">GitHub</li>
-                  <li class="tag">Teamwork</li>
-                </ul>
-                <div class="project__actions">
-                  <button class="more" type="button" data-detail="ratatouille">Learn more →</button>
-                  <a
-                    class="more more--ghost"
-                    href="https://github.com/timeojavaux/SAE-Game-Ratatouille"
-                    target="_blank"
-                    rel="noopener"
-                    >Code ↗</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="project">
-              <div class="project__media screen" data-seed="5" aria-hidden="true"></div>
               <div class="project__body">
                 <span class="project__date">Since 2026</span>
                 <h3>This portfolio</h3>
@@ -371,7 +365,7 @@
                   <li class="tag">GitHub</li>
                 </ul>
                 <div class="project__actions">
-                  <button class="more" type="button" data-detail="portfolio">Learn more →</button>
+                  <button class="more" type="button" data-detail="portfolio">Learn more</button>
                   <a
                     class="more more--ghost"
                     href="https://github.com/timeojavaux/timeojavaux.github.io"
@@ -383,22 +377,18 @@
               </div>
             </article>
 
-            <a class="project project--link" href="https://github.com/timeojavaux" target="_blank" rel="noopener">
-              <h3>GitHub</h3>
-              <p>All my repositories and contributions.</p>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
             <article class="project project--planned">
               <div class="project__body">
                 <span class="project__date">Coming soon</span>
-                <h3>Home server on a Raspberry Pi</h3>
+                <h3>Home server</h3>
                 <p>
-                  Personal project: setting up my own small server to experiment with different projects, such as bots,
-                  photo storage or website hosting. The goal is to connect it with electronics (Arduino) to try to 
-                  create a smart home system.
+                  Personal project: setting up my own small server at home, on a Raspberry Pi or a mini PC. The idea is
+                  to use it to experiment: hosting bots and websites, storing my photos, then connecting it to
+                  electronics (Arduino) to try home automation.
                 </p>
                 <ul class="tags">
                   <li class="tag">Raspberry Pi</li>
+                  <li class="tag">Mini PC</li>
                   <li class="tag">Self-hosting</li>
                   <li class="tag">Bots</li>
                   <li class="tag">Electronics</li>
@@ -406,6 +396,10 @@
               </div>
             </article>
           </div>
+
+          <p class="projects__more">
+            <a href="https://github.com/timeojavaux" target="_blank" rel="noopener">All my repositories and contributions on GitHub ↗</a>
+          </p>
         </div>
       </section>
 
@@ -437,7 +431,6 @@
                 <h4>Web</h4>
                 <ul class="tags">
                   <li class="tag">WordPress</li>
-                  <li class="tag">Angular</li>
                 </ul>
               </div>
               <div class="skills__row">
@@ -540,12 +533,12 @@
                   <li class="tag tag--ai">Claude</li>
                   <li class="tag">ChatGPT</li>
                   <li class="tag">Gemini</li>
-                  <li class="tag">Copilot</li>
                 </ul>
               </div>
               <div class="skills__row">
                 <h4>Tried</h4>
                 <ul class="tags">
+                  <li class="tag">Copilot</li>
                   <li class="tag">Humata</li>
                   <li class="tag">DeepSeek</li>
                 </ul>
@@ -591,32 +584,32 @@
             <h2 class="section__title" id="savoir-etre-title">Soft skills</h2>
           </header>
 
-          <ul class="cards">
-            <li>
-              <h3>Requirements gathering</h3>
-              <p>With hospital users and store customers alike: listen, rephrase, suggest the right solution.</p>
-            </li>
-            <li>
-              <h3>Teaching</h3>
-              <p>Supported and trained users to get started with reporting tools.</p>
-            </li>
-            <li>
-              <h3>Teamwork</h3>
-              <p>Team projects run in Scrum sprints, versioned with Git and GitHub.</p>
-            </li>
-            <li>
-              <h3>Autonomy</h3>
-              <p>On-the-job learning and solo personal projects, like this portfolio.</p>
-            </li>
-            <li>
-              <h3>Versatility</h3>
-              <p>From development to data and support, and four different store departments.</p>
-            </li>
-            <li>
-              <h3>Interpersonal skills</h3>
-              <p>Built through daily contact with customers and teams.</p>
-            </li>
-          </ul>
+          <dl class="qualities">
+            <div>
+              <dt>Requirements gathering</dt>
+              <dd>With hospital users and store customers alike: listen, rephrase, suggest the right solution.</dd>
+            </div>
+            <div>
+              <dt>Teaching</dt>
+              <dd>Supported and trained users to get started with reporting tools.</dd>
+            </div>
+            <div>
+              <dt>Teamwork</dt>
+              <dd>Team projects run in Scrum sprints, versioned with Git and GitHub.</dd>
+            </div>
+            <div>
+              <dt>Autonomy</dt>
+              <dd>On-the-job learning and solo personal projects, like this portfolio.</dd>
+            </div>
+            <div>
+              <dt>Versatility</dt>
+              <dd>From development to data and support, and four different store departments.</dd>
+            </div>
+            <div>
+              <dt>Interpersonal skills</dt>
+              <dd>Built through daily contact with customers and teams.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -801,6 +794,19 @@
       <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>
     </a>
 
+    <!-- Filtre « caméra thermique » appliqué aux vignettes des projets :
+         la luminosité de chaque pixel devient une couleur, du plus sombre (froid) au plus clair (chaud) -->
+    <svg class="visually-hidden" aria-hidden="true" focusable="false">
+      <filter id="thermal" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.07 0.14 0.30 0.80 0.95 0.97" />
+          <feFuncG type="table" tableValues="0.07 0.22 0.40 0.40 0.68 0.93" />
+          <feFuncB type="table" tableValues="0.07 0.23 0.38 0.24 0.42 0.86" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
+
     <dialog class="viewer" aria-labelledby="viewer-title">
       <div class="viewer__bar">
         <span id="viewer-title"></span>
@@ -936,7 +942,7 @@
     </template>
     <template id="detail-antre2verres">
       <h2 id="drawer-title">Antre2Verres</h2>
-      <p class="detail__meta">SAÉ 5.01 · BUT Informatique 3rd year · WeSharp team (4 students) · since Sept. 2026</p>
+      <p class="detail__meta">SAÉ 5.01 · BUT Informatique 3rd year · WeSharp team (4 students) · Sept. → Dec. 2026</p>
       <p class="detail__lead">
         Ordering and booking web platform for a medieval-fantasy tavern in Dijon, where orders and bookings are still
         handled by hand (an educational brief: the bar is not a real client). A project run with the same methods as in
@@ -974,7 +980,7 @@
       <ul>
         <li><strong>Waiters</strong>: taking orders, tracking tables and consumption, billing (terrace, full or partial).</li>
         <li><strong>Kitchen</strong>: real-time KDS screen, orders sorted by priority, adjustable waiting time.</li>
-        <li><strong>Manager</strong>: menu management (adding products, availability, highlights), tables and their QR codes, booking schedule and statistics.</li>
+        <li><strong>Manager</strong>: menu management (adding products, availability, highlights), tables and their QR codes and booking schedule.</li>
       </ul>
 
       <h3>Architecture</h3>
@@ -1022,7 +1028,7 @@
         <li>Role-based access control, documented in a matrix listing every page and every API route.</li>
         <li>Encrypted HTTPS traffic, security headers on Nginx, secrets kept out of the repository.</li>
         <li>Unit tests with <code>xUnit</code> and <code>Moq</code> on the server, <code>Vitest</code> on the Angular side.</li>
-        <li>Load testing with <strong>k6</strong>: a realistic rush evening, then steps up to 1,500 simultaneous visitors to find what saturates first.</li>
+        <li>Load testing with <strong>k6</strong>: a realistic rush evening, then increasingly heavy steps. The application stays stable up to about 10,000 simultaneous users, and caching the menu cut its response time from about 480 ms to 7 ms.</li>
       </ul>
 
       <h3>Challenges and lessons</h3>
@@ -1058,9 +1064,15 @@
 
       <h3>Outcome</h3>
       <p>
-        Call for tenders won, then the application was delivered incrementally at the end of each sprint, with a demo
-        to the client and planning of the next sprint.
+        Call for tenders won, then the application was delivered in three versions (Alpha, Beta, Release), with a demo
+        to the client at the end of each sprint. The final version was handed over on 17 December 2026, along with its
+        installation and maintenance guide.
       </p>
+      <ul>
+        <li><strong>21 of 28 user stories delivered</strong> (about 75%), with every main feature approved by the client.</li>
+        <li>Not done for lack of time: the manager's statistics (revenue, best and worst-selling products).</li>
+        <li>Next steps presented to the client: bill sent by email, booking reminder the day before, visual floor plan, stock management.</li>
+      </ul>
 
       <p class="detail__note">Screenshots: click the image on the project card.</p>
     </template>
